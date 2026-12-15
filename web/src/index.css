@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* The LGB universal handheld look: light grey housing, LGB red accents,
+   black lettering. */
+@theme {
+  --color-lgb-red: #e2001a;
+  --color-lgb-red-dark: #b40015;
+  --color-case: #d4d4d2;
+  --color-panel: #ececea;
+  --color-panel-edge: #b5b5b2;
+  --color-display: #c9d2bd;
+  --color-go: #1f9d4f;
+  --color-go-dark: #16803f;
+  /* The system stack: on an iPhone this is San Francisco, which is what
+     makes a web app read as a native one. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  /* Brushed silver of the handheld's key panel. */
+  --color-keypad: #d8d6d0;
+  --color-keypad-edge: #b9b7b1;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-case);
+  color: #111;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Raised housing panel, as on the handheld. */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.75rem;
+}
+
+.key {
+  background: #fafaf9;
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.625rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.key:active {
+  background: #e6e6e3;
+}
+
+/* The round function keys of the universal handheld: dark discs with the
+   number on them, the ninth carrying the light symbol. */
+/* Dark discs with the thin maroon ring the real keys have. */
+.fkey {
+  background: #323234;
+  color: #fff;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 0 0 2px rgba(145, 44, 30, 0.45);
+}
+
+.fkey:active {
+  background: #4a4a4d;
+  transform: scale(0.94);
+}
+
+.fkey,
+.redkey {
+  transition:
+    transform 90ms ease,
+    background-color 120ms ease;
+}
+
+/* The direction keys are bare triangles on the panel, not boxed buttons,
+   and they point outwards — away from the stop in the middle. */
+.redkey {
+  color: var(--color-lgb-red);
+}
+
+.redkey:active {
+  transform: scale(0.93);
+}
+
+.redkey:disabled {
+  color: #b9b7b1;
+}
+
+/* The same ring the round keys carry. A box-shadow cannot follow a
+   triangle, so it is painted as a stroke behind the fill. */
+.keyring {
+  /* Solid maroon, not a translucent halo: on a red shape over a light
+     panel a transparent ring simply disappears. This is the darker red of
+     the real keys' edge. */
+  stroke: #8d2516;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.redkey:disabled .keyring {
+  stroke: rgba(0, 0, 0, 0.12);
+}
+
+.fkey-on {
+  background: var(--color-lgb-red);
+  border-color: var(--color-lgb-red-dark);
+}
+
+/* The black emergency stop at the top, as on the handheld and in the mockup. */
+/* Charcoal, not black. Square corners like the key on the handheld, and a
+   drop shadow instead of a radius to lift it off the housing. */
+.stopkey {
+  background: #2c2c2e;
+  color: #fff;
+  border-radius: 0;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  box-shadow:
+    0 0 0 2px rgba(145, 44, 30, 0.45),
+    0 3px 7px rgb(0 0 0 / 0.38);
+  transition:
+    transform 90ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.stopkey:active {
+  transform: translateY(1px);
+  background: #3a3a3c;
+  box-shadow:
+    0 0 0 2px rgba(145, 44, 30, 0.45),
+    0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.stopkey-tripped {
+  background: var(--color-lgb-red);
+  animation: stopblink 1s steps(2, start) infinite;
+}
+
+@keyframes stopblink {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.display {
+  background: var(--color-display);
+  border: 1px solid #8e9a81;
+  border-radius: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Gemeinsame Bausteine ---------------------------------------------
+   Die Formensprache des Fahrpults, übertragen auf die übrigen Seiten:
+   gruppierte weiße Karten auf dem Gehäusegrau, Haarlinien als Trenner,
+   großzügige Radien und Abstände. */
+
+.card {
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Eine Zeile in einer Karte. Die letzte trägt keinen Trenner. */
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+}
+
+.card-row:last-child {
+  border-bottom: 0;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.5);
+  padding: 0 0.5rem 0.375rem;
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: rgb(0 0 0 / 0.55);
+  padding: 0.375rem 0.5rem 0;
+  line-height: 1.45;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-panel-edge);
+  background: #fff;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.9375rem;
+  color: #111;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-lgb-red);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-panel-edge);
+  background: #fff;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: #111;
+  transition:
+    transform 90ms ease,
+    background-color 120ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  background: #f0efed;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn-primary {
+  background: var(--color-lgb-red);
+  border-color: var(--color-lgb-red-dark);
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: var(--color-lgb-red-dark);
+}
+
+/* Umschalter aus mehreren Feldern, wie ein Segmented Control. */
+.segment {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: rgb(0 0 0 / 0.06);
+  border-radius: 0.875rem;
+}
+
+.segment > button {
+  flex: 1;
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #111;
+}
+
+.segment > button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+}
+
+/* Auf breiten Bildschirmen steht das Fahrpult nicht mehr in einem roten
+   Gehäuse — das war zu laut. Statt dessen hebt es sich nur durch dieselbe
+   feine Kante ab, die auch die Tasten tragen. */
+@media (min-width: 640px) {
+  .pult-frame {
+    border: 2px solid rgba(145, 44, 30, 0.45);
+    border-radius: 1.75rem;
+  }
+}

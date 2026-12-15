@@ -1,0 +1,18 @@
+# Raspberry Pi oder Linux-Server an der Anlage.
+services:
+  garden-railway-control:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: garden-railway-control
+    restart: unless-stopped
+    ports:
+      - "8099:8099"
+    volumes:
+      - ./data:/data
+    # Den USB-Seriell-Adapter des 55060 durchreichen. Stabiler als
+    # /dev/ttyUSB0 ist der feste Pfad unter /dev/serial/by-id/.
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    group_add:
+      - dialout
