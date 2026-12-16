@@ -52,13 +52,6 @@ Die App ist im Einsatz und an einer echten Anlage erprobt.
 \* **Nicht getestet:** Unter Windows und auf dem Raspberry Pi (Linux auf
 ARM) ist die App noch nie gelaufen.
 
-## Warum nativ und nicht nur Docker
-
-Docker Desktop auf macOS und Windows läuft in einer Linux-VM und kann keinen
-USB-Seriell-Adapter durchreichen — genau den braucht das 55060. Deshalb ist
-das native Binary die Grundlage; das Docker-Image (`deploy/`) ist zusätzlich
-für den Dauerbetrieb auf einem Raspberry Pi oder Linux-Server gedacht, wo
-`--device=/dev/ttyUSB0` funktioniert.
 
 ## Architektur
 
