@@ -264,9 +264,7 @@ Offen sind damit keine Ausbaustufen mehr, sondern einzelne Punkte:
   Fahrstraße stellen; eine eigene Bedienung haben sie nicht.
 - **Rote Ausleuchtung für besetzte Gleise** ist vorgesehen, aber ungenutzt:
   Die Anlage hat keine Gleisfreimeldung. Käme sie, wäre die Farbe frei.
-- Drei **Protokollfragen** im [Messprotokoll](docs/messprotokoll.md),
-  darunter, ob fahrende Loks nach längerer Zeit einen Refresh brauchen.
-  Ein Mitschnitt mit 72 Minuten Fahrt ohne Fahrbefehl spricht dagegen.
+- Drei **Protokollfragen** im [Messprotokoll](docs/messprotokoll.md)
 
 ## An der Anlage prüfen
 
