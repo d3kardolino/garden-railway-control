@@ -13,7 +13,7 @@ Für Macs mit M-Prozessor ab macOS 13.
    scrollen und **Dennoch öffnen** klicken.
 4. Fragt macOS nach eingehenden Verbindungen: **Erlauben**. Sonst
    erreicht das Telefon die App nicht.
-5. Im Browser <http://localhost:8099> öffnen.
+5. Im Browser <http://localhost:8099> öffnen. Anschließend kann in der Webapp unter **Anlage** > **Adresse** ein QR-Code geöffnet werden zum Scannen für das Smartphone.
 
 Es öffnet sich ein Terminalfenster. Solange es offen ist, läuft die App;
 zum Beenden das Fenster schließen.
