@@ -269,8 +269,7 @@ Offen sind damit keine Ausbaustufen mehr, sondern einzelne Punkte:
 ## An der Anlage prüfen
 
 Die Checkliste für eine neue Anlage steht in
-[docs/inbetriebnahme.md](docs/inbetriebnahme.md), alle bisherigen Messungen
-im [Messprotokoll](docs/messprotokoll.md).
+[docs/inbetriebnahme.md](docs/inbetriebnahme.md).
 
 ## Lizenz
 
