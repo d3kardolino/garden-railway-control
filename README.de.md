@@ -10,13 +10,28 @@ Oberfläche mit; bedient wird sie von jedem Gerät im WLAN per Browser.
 
 Quelltext: <https://github.com/d3kardolino/garden-railway-control>
 
-## Stand
+## Funktionen
 
-**Die Anwendung ist im Einsatz und an der echten Anlage verifiziert.** Bus,
-Lokverwaltung, fünf Fahrpulte, Stellwerk mit Gleisplan-Editor und
-Fahrstraßen laufen; gesichert und installiert wird sie ebenfalls aus der
-Oberfläche heraus. Was noch offen ist, steht unter *Ausbaustufen* und im
-[Messprotokoll](docs/messprotokoll.md).
+- **Fünf Fahrpulte** nach dem Vorbild des Universal-Handys 55015: Stop,
+  Übernahme-LED, Display, F1 bis F8, Licht und Richtungstasten auf einem
+  Bildschirm.
+- **Fahren neben den Handys:** Jedes Handy kann eine Lok übernehmen, die
+  App zeigt, wer gerade fährt. Fällt das WLAN am Telefon aus, fährt die Lok
+  weiter.
+- **Doppeltraktion**, auch mit verkehrt herum eingekuppelter Lok.
+- **Lokverwaltung** mit Namen und eigenen Bildern.
+- **Stellwerk** mit Gleisplan-Editor, Bereichen, Weichen und Fahrstraßen.
+  Auch am Handy gestellte Weichen werden angezeigt.
+- **Startseite** mit Betriebszustand, Verbindung und QR-Code fürs Telefon.
+- **Simulator**, um alles ohne Anlage auszuprobieren.
+- **Sicherung** der ganzen Einrichtung, eigenes App-Logo und Mitschnitt des
+  Busverkehrs.
+
+| Fahrpult | Stellwerk |
+|---|---|
+| <img src="docs/bilder/fahrpult.png" alt="Fahrpult" width="400"> | <img src="docs/bilder/stellwerk.png" alt="Stellwerk" width="400"> |
+
+Die App ist im Einsatz und an einer echten Anlage erprobt.
 
 ## Schnellstart
 

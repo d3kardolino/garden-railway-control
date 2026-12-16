@@ -33,6 +33,10 @@ browser on the network. Nothing needs to be installed on the phones.
 - Backup and restore of the whole setup, a custom app logo, and a bus monitor
   showing every telegram.
 
+| Throttle | Interlocking panel |
+|---|---|
+| <img src="docs/bilder/fahrpult.png" alt="Throttle" width="400"> | <img src="docs/bilder/stellwerk.png" alt="Interlocking panel" width="400"> |
+
 ## What you need
 
 - An LGB MTS II / MZS II central station with the 55060 PC interface, and a
