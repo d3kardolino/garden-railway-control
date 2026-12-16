@@ -29,7 +29,7 @@ auf denen die Erwartungen beruhen, stehen im
 | 10 | Co-Pilot (Standard): Lok fahren, am Handy eingreifen | rote LED am Handy **an**, Handy übernimmt; Fahrpult meldet die Übernahme und sperrt den Regler |
 | 11 | Handy gibt frei (Adresse wechseln) | Meldung verschwindet, Fahrpult fährt mit der Fahrstufe des Handys weiter |
 | 12 | Doppeltraktion im Co-Pilot | beide Loks fahren |
-| 13 | Zwei Loks mit gleicher Fahrstufe und Richtung, eine davon am Fahrpult; im „+“ die andere anhängen | nur sie ist wählbar, alle anderen ausgegraut; sie fährt ohne Halt weiter, danach folgen beide dem Regler |
+| 13 | Zwei Loks mit gleicher Fahrstufe und Richtung, eine davon am Fahrpult; über „+“ die andere hinzufügen | nur sie ist wählbar, alle anderen ausgegraut; sie fährt ohne Halt weiter, danach folgen beide dem Regler |
 | 14 | Exklusiv (in der Einrichtung umstellen): eine Lok fahren, am Handy versuchen | rote LED am Handy **aus**, Handy sendet für diese Lok nichts und kann nicht übernehmen |
 | 15 | Verworfene Bytes nach 10 Minuten Betrieb | bleibt 0 |
 

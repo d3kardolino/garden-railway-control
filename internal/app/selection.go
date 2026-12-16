@@ -228,10 +228,10 @@ func (m *Manager) checkCoupling(exclusive bool, held map[int]bool, members []sta
 		switch {
 		case running && (lo.Step != trainStep || (lo.Forward != mem.Invert) != trainForward):
 			return false, fmt.Errorf("Lok %d fährt nicht wie der Zug (Stufe %d %s) — "+
-				"in Fahrt wird nur eine Lok mit gleicher Fahrstufe und Richtung angehängt",
+				"in Fahrt lässt sich nur eine Lok mit gleicher Fahrstufe und Richtung hinzufügen",
 				mem.Addr, trainStep, describeDirection(trainForward))
 		case !running && lo.Moving():
-			return false, fmt.Errorf("Lok %d fährt — an einen stehenden Zug wird nur eine stehende Lok angehängt",
+			return false, fmt.Errorf("Lok %d fährt — zu einem stehenden Zug lässt sich nur eine stehende Lok hinzufügen",
 				mem.Addr)
 		}
 	}

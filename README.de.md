@@ -18,7 +18,7 @@ Quelltext: <https://github.com/d3kardolino/garden-railway-control>
 - **Fahren neben den Handys:** Jedes Handy kann eine Lok übernehmen, die
   App zeigt, wer gerade fährt. Fällt das WLAN am Telefon aus, fährt die Lok
   weiter.
-- **Doppeltraktion**, auch mit verkehrt herum eingekuppelter Lok.
+- **Doppeltraktion**, auch wenn eine Lok andersherum steht.
 - **Lokverwaltung** mit Namen und eigenen Bildern.
 - **Stellwerk** mit Gleisplan-Editor, Bereichen, Weichen und Fahrstraßen.
   Auch am Universal-Handy gestellte Weichen werden angezeigt.
@@ -95,7 +95,7 @@ noch einmal gedrückt wechselt sie die Fahrtrichtung, ohne anzufahren.
 
 Die **Tasten 1 bis 8 lösen F1 bis F8 aus, Taste 9 schaltet das Licht** — so
 steht es in der Anleitung des Originals. Ein Tipp auf das Display wählt die
-Lok, das × gibt sie frei, das + hängt eine zweite an.
+Lok, das × gibt sie frei, das + fügt eine weitere hinzu.
 
 Die schwarze STOP-Taste ist wie am Original der Nothalt der ganzen Anlage,
 also der Betriebszustand der Zentrale, nicht der Halt einer einzelnen Lok.
@@ -103,25 +103,28 @@ also der Betriebszustand der Zentrale, nicht der Halt einer einzelnen Lok.
 Jede Steuerung hält ihre eigene Auswahl; der Server weiß, wer was fährt, und
 verweigert eine Lok, die schon jemand anderem gehört.
 
-Eine **Doppeltraktion** entsteht im Fahrpult über „+": die zweite Lok hängt
-sich an, kann einzeln als umgekehrt eingekuppelt markiert werden, und beide
-bekommen von da an denselben Regler. Gefahren wird in Software — die App
-schickt jeder Lok ihr eigenes Telegramm, ein Limit der Zentrale gibt es
-dabei nicht. Trägt man die in der Zentrale fest hinterlegten Kombinationen
+Für eine **Doppeltraktion** fügst du im Fahrpult über „+“ eine weitere Lok
+hinzu. Ab dann steuert ein Regler beide Loks: Die App schickt jeder ihr
+eigenes Telegramm, ein Limit der Zentrale gibt es dabei nicht. Das
+geschieht nur in der App; ob die Loks auf dem Gleis gekuppelt sind, weiß
+sie nicht. Trägt man die in der Zentrale fest hinterlegten Kombinationen
 unter *Einrichtung · Traktionen* ein, erkennt das Fahrpult sie und sagt es.
 
-**Angehängt wird nur, was im selben Zustand ist wie der Zug.** Steht der
-Zug, lässt sich jede stehende Lok anhängen; sie übernimmt seine Richtung.
-Fährt er, nur eine Lok mit genau seiner Fahrstufe und Richtung — etwa die
-zweite Lok einer Handy-Doppeltraktion, nachdem das Handy sie freigegeben
-hat. Sie wird dabei mit ihrer Fahrstufe angemeldet und fährt unverändert
-weiter. Alle anderen Loks sind im „+" ausgegraut, mit dem Grund
-daneben: Eine Lok mit anderer Stufe an einen rollenden Zug zu kuppeln
-hieße, sie mitzuschleppen oder springen zu lassen, und eine fahrende an
-einen stehenden, sie anzuhalten. Rückwärts eingekuppelte Loks kommen im
-Stillstand dazu und werden dort mit ⇄ markiert. Eine Lok, die gerade ein
-anderes Fahrpult oder ein Handy fährt, lässt sich wie bisher wählen, wenn
-sie passt; fahren lässt sich die Traktion erst, wenn sie frei ist.
+**Welche Lok sich hinzufügen lässt,** hängt davon ab, was die Loks gerade
+tun:
+
+- **Alles steht:** Jede stehende Lok lässt sich hinzufügen. Sie übernimmt
+  die Fahrtrichtung der ersten. Steht sie andersherum auf dem Gleis,
+  markierst du sie mit ⇄, dann fahren beide in dieselbe Richtung.
+- **Die erste Lok fährt schon:** Dann geht nur eine Lok, die mit derselben
+  Fahrstufe in dieselbe Richtung fährt. Sie fährt unverändert weiter. Das
+  ist zum Beispiel die zweite Lok einer Doppeltraktion, die bisher am
+  Handy gesteuert und dort freigegeben wurde.
+
+Alle anderen Loks sind ausgegraut, der Grund steht daneben. So ändert
+keine Lok beim Hinzufügen plötzlich ihr Tempo. Wird eine passende Lok noch
+von einem anderen Fahrpult oder Handy gesteuert, kannst du sie schon
+auswählen; steuern lässt sich die Traktion erst, wenn sie dort frei ist.
 
 **Doppeltraktion nur im Co-Pilot-Modus.** Im Modus „exklusiv" ist das „+"
 ausgeschaltet, weil die Zentrale das Interface nur eine Lok sperren lässt

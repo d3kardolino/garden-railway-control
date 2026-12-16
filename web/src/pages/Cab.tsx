@@ -229,8 +229,8 @@ export default function Cab() {
                     exclusive
                       ? "Doppeltraktion nur im Co-Pilot-Modus"
                       : step > 0
-                        ? `Lok anhängen, die wie der Zug mit Stufe ${step} fährt`
-                        : "Stehende Lok anhängen"
+                        ? `Lok hinzufügen, die wie der Zug mit Stufe ${step} fährt`
+                        : "Stehende Lok hinzufügen"
                   }
                   onClick={() => setPicking("add")}
                   className={`h-11 w-11 rounded-full bg-lgb-red text-xl font-bold leading-none text-white ${
@@ -262,7 +262,7 @@ export default function Cab() {
                       })
                     }
                     className={`rounded px-1 ${m.invert ? "bg-lgb-red text-white" : "bg-black/10"}`}
-                    title="Lok ist andersherum eingekuppelt"
+                    title="Lok steht andersherum auf dem Gleis"
                   >
                     ⇄
                   </button>
@@ -274,7 +274,7 @@ export default function Cab() {
                         members: members.filter((x) => x.addr !== m.addr),
                       })
                     }
-                    title="abhängen und freigeben"
+                    title="aus der Traktion nehmen und freigeben"
                   >
                     ×
                   </button>
@@ -441,14 +441,14 @@ export default function Cab() {
           locos={locos}
           controller={controller}
           selected={members.map((m) => m.addr)}
-          title={picking === "add" ? "Lok anhängen" : "Lok wählen"}
+          title={picking === "add" ? "Lok hinzufügen" : "Lok wählen"}
           notice={
             picking !== "add"
               ? undefined
               : exclusive
                 ? "Doppeltraktion nur im Co-Pilot-Modus: Die Zentrale lässt das Interface nur eine Lok sperren. Umstellen unter Einrichtung · Interface."
                 : step > 0
-                  ? `Der Zug fährt mit Stufe ${step} ${forward ? "vorwärts" : "rückwärts"}. Anhängen lässt sich nur eine Lok, die genauso fährt.`
+                  ? `Der Zug fährt mit Stufe ${step} ${forward ? "vorwärts" : "rückwärts"}. Hinzufügen lässt sich nur eine Lok, die genauso fährt.`
                   : undefined
           }
           unavailable={picking === "add" ? couplingBlock : undefined}
