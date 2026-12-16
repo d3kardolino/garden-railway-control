@@ -117,15 +117,15 @@ func TestAFreshInstallationMovesNothing(t *testing.T) {
 	}
 }
 
-// With -data pointing elsewhere, as in Docker, only the database inside
+// With -data pointing elsewhere, only the database inside
 // that folder is renamed.
 func TestAnExplicitFolderKeepsItsPlace(t *testing.T) {
 	dir := t.TempDir()
-	write(t, filepath.Join(dir, legacyDB), "docker")
+	write(t, filepath.Join(dir, legacyDB), "eigener ordner")
 	if err := moveLegacyDB(dir); err != nil {
 		t.Fatal(err)
 	}
-	if got := read(t, filepath.Join(dir, dbFile)); got != "docker" {
+	if got := read(t, filepath.Join(dir, dbFile)); got != "eigener ordner" {
 		t.Errorf("database = %q", got)
 	}
 }

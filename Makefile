@@ -12,7 +12,7 @@ NPM_INSTALL ?= install
 # Ab dieser macOS-Version läuft das Programm, egal auf welchem Mac gebaut.
 export MACOSX_DEPLOYMENT_TARGET := 13.0
 
-.PHONY: help web build run test fmt dist clean docker
+.PHONY: help web build run test fmt dist clean
 
 help:
 	@echo "make web     Frontend bauen (nötig vor build)"
@@ -20,7 +20,6 @@ help:
 	@echo "make run     Server mit Simulator starten"
 	@echo "make test    Go-Tests"
 	@echo "make dist    Binaries für macOS, Linux und Windows"
-	@echo "make docker  Docker-Image für Linux/Raspberry Pi"
 
 web:
 	cd web && npm $(NPM_INSTALL) && npm run build
@@ -53,9 +52,6 @@ dist: web
 	GOOS=linux   GOARCH=arm   GOARM=7 go build $(LDFLAGS) -o $(DIST)/$(BINARY)-linux-armv7 $(PKG)
 	GOOS=windows GOARCH=amd64 go build $(LDFLAGS) -o $(DIST)/$(BINARY)-windows-amd64.exe $(PKG)
 	@ls -lh $(DIST)
-
-docker:
-	docker build -t garden-railway-control -f deploy/Dockerfile .
 
 clean:
 	rm -rf $(DIST) $(BINARY) internal/web/dist/assets internal/web/dist/index.html
