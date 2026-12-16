@@ -144,7 +144,7 @@ Die technischen Einzelheiten stehen in der
 
 Den Code hat größtenteils eine KI (Claude) geschrieben. Idee, Vorgaben und
 Messungen stammen von mir, und ich betreibe die App an meiner eigenen
-Anlage. Es ist ein Hobbyprojekt ohne Gewähr: Probiere die App erst im
+Anlage. Es ist ein Hobbyprojekt ohne Gewähr: Probiere Neues erst im
 Simulator aus und behalte deine Züge im Blick.
 
 ## Lizenz
