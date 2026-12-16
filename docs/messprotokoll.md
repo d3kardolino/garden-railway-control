@@ -313,7 +313,7 @@ Lok 5 anwählen und den Regler deutlich bewegen.
 Warum die Sperre am 3. November erst nicht griff, bleibt offen; siehe die
 Protokolldoku.
 
-## Offene Fragen, die nur die Hardware beantwortet
+## Offene Fragen
 
 1. **Sperre am 3. November.** Warum sie mit `15 FF FF 15` zunächst nicht
    griff, ist nach der Messung vom 14. Dezember offen.
