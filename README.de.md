@@ -140,6 +140,13 @@ Die technischen Einzelheiten stehen in der
 - [Entwicklung](docs/entwicklung.md): App selbst bauen, Aufbau des Codes,
   neue Versionen veröffentlichen
 
+## Wie die App entstanden ist
+
+Den Code hat größtenteils eine KI (Claude) geschrieben. Idee, Vorgaben und
+Messungen stammen von mir, und ich betreibe die App an meiner eigenen
+Anlage. Es ist ein Hobbyprojekt ohne Gewähr: Probiere Neues erst im
+Simulator aus und behalte deine Züge im Blick.
+
 ## Lizenz
 
 Copyright (C) 2026 d3kardolino

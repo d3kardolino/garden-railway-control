@@ -125,6 +125,13 @@ The full description, measured on a real layout, is in
 In daily use and verified on a real layout. All four planned stages are
 done; the few open points are listed in the [German README](README.de.md).
 
+## How this app was made
+
+Most of the code was written by an AI (Claude). The idea, the requirements
+and the measurements are mine, and I run the app on my own layout. This is a
+hobby project without any warranty: try new things in the simulator first and
+keep an eye on your trains.
+
 ## License
 
 Copyright (C) 2026 d3kardolino
