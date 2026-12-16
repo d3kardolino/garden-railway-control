@@ -84,55 +84,33 @@ Das Protokoll des Interfaces ist in
 
 ## Fahrpulte
 
-Fünf Steuerungen, erreichbar unter `/c/1` bis `/c/5`, nachgebaut nach dem
-Universal-Handy 55015 (siehe `docs/universalhandy.md`): oben die schwarze
-STOP-Taste, darunter mittig die Übernahme-LED, dann das Display, die runden
-Funktionstasten und ganz unten die roten Richtungstasten mit der runden
-Halt-Taste dazwischen — in Daumenreichweite, alles auf einem Bildschirm ohne
-Scrollen.
+Es gibt fünf Fahrpulte, eines je Telefon oder Tablet. Sie sind dem
+Universal-Handy 55015 nachempfunden:
 
-Der Regler ist eine durchgehende Achse: Jeder Druck auf eine Pfeiltaste
-ändert die Fahrstufe um eins, nach rechts vorwärts (grün), nach links
-rückwärts (rot), die Mitte ist Halt. Die runde Taste hält an; im Stillstand
-noch einmal gedrückt wechselt sie die Fahrtrichtung, ohne anzufahren.
+| Taste | Wirkung |
+|---|---|
+| Display antippen | Lok wählen |
+| **×** neben dem Display | Lok freigeben |
+| **+** | weitere Lok hinzufügen (Doppeltraktion) |
+| Pfeil rechts / links | eine Fahrstufe mehr vorwärts / rückwärts |
+| runde rote Taste | Lok anhalten; im Stand: Fahrtrichtung wechseln |
+| 1 bis 8 | Funktionen F1 bis F8 |
+| Lichtsymbol | Licht ein und aus |
+| Weichensymbole | zum Stellwerk |
+| schwarze STOP-Taste | Nothalt der **ganzen Anlage** |
 
-Die **Tasten 1 bis 8 lösen F1 bis F8 aus, Taste 9 schaltet das Licht** — so
-steht es in der Anleitung des Originals. Ein Tipp auf das Display wählt die
-Lok, das × gibt sie frei, das + fügt eine weitere hinzu.
+### Doppeltraktion
 
-Die schwarze STOP-Taste ist wie am Original der Nothalt der ganzen Anlage,
-also der Betriebszustand der Zentrale, nicht der Halt einer einzelnen Lok.
+Über **+** steuert ein Regler mehrere Loks gemeinsam. Das geschieht nur in
+der App, kuppeln musst du die Loks selbst.
 
-Jede Steuerung hält ihre eigene Auswahl; der Server weiß, wer was fährt, und
-verweigert eine Lok, die schon jemand anderem gehört.
+- **Im Stand** lässt sich jede stehende Lok hinzufügen. Steht sie
+  andersherum auf dem Gleis, markiere sie mit ⇄.
+- **Während der Fahrt** geht nur eine Lok, die genauso schnell in dieselbe
+  Richtung fährt.
 
-Für eine **Doppeltraktion** fügst du im Fahrpult über „+“ eine weitere Lok
-hinzu. Ab dann steuert ein Regler beide Loks: Die App schickt jeder ihr
-eigenes Telegramm, ein Limit der Zentrale gibt es dabei nicht. Das
-geschieht nur in der App; ob die Loks auf dem Gleis gekuppelt sind, weiß
-sie nicht. Trägt man die in der Zentrale fest hinterlegten Kombinationen
-unter *Einrichtung · Traktionen* ein, erkennt das Fahrpult sie und sagt es.
-
-**Welche Lok sich hinzufügen lässt,** hängt davon ab, was die Loks gerade
-tun:
-
-- **Alles steht:** Jede stehende Lok lässt sich hinzufügen. Sie übernimmt
-  die Fahrtrichtung der ersten. Steht sie andersherum auf dem Gleis,
-  markierst du sie mit ⇄, dann fahren beide in dieselbe Richtung.
-- **Die erste Lok fährt schon:** Dann geht nur eine Lok, die mit derselben
-  Fahrstufe in dieselbe Richtung fährt. Sie fährt unverändert weiter. Das
-  ist zum Beispiel die zweite Lok einer Doppeltraktion, die bisher am
-  Handy gesteuert und dort freigegeben wurde.
-
-Alle anderen Loks sind ausgegraut, der Grund steht daneben. So ändert
-keine Lok beim Hinzufügen plötzlich ihr Tempo. Wird eine passende Lok noch
-von einem anderen Fahrpult oder Handy gesteuert, kannst du sie schon
-auswählen; steuern lässt sich die Traktion erst, wenn sie dort frei ist.
-
-**Doppeltraktion nur im Co-Pilot-Modus.** Im Modus „exklusiv" ist das „+"
-ausgeschaltet, weil die Zentrale das Interface nur eine Lok sperren lässt
-und die zweite stumm bliebe. Eine Traktion, die beim Umstellen schon
-besteht, bleibt bestehen — dann fährt nur ihre erste Lok.
+Alle anderen Loks sind ausgegraut, der Grund steht daneben. Im Modus
+„Exklusiv“ gibt es keine Doppeltraktion.
 
 ## Lokverwaltung
 
