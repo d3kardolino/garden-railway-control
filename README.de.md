@@ -143,70 +143,41 @@ Bild hoch, zum Beispiel ein eigenes Foto.
 [Lokbilder für die Central Station](https://www.lgb.de/service/technische-informationen/lokbilder)
 zum Herunterladen an.
 
-## Betriebszustand der Zentrale
+## Stop und Go
 
-`0x07` ist Go (`07 00 81 86`) und Stop (`07 00 80 87`) der ganzen Anlage.
-Die Zentrale quittiert ein solches Telegramm nur, wenn sich der Zustand
-tatsächlich ändert, und meldet eigene Zustandswechsel von sich aus. Beim
-Verbinden sendet die App kein `0x07`. Bis sich die Zentrale meldet, zeigt
-die Oberfläche „Zustand unbekannt".
+Die schwarze STOP-Taste im Fahrpult hält die ganze Anlage an, ein weiterer
+Druck gibt sie wieder frei. **Alle Loks fahren dann mit ihrer vorherigen
+Geschwindigkeit weiter.** Ob die Anlage gerade läuft, steht auf der
+Startseite unter *Fahrstrom*.
 
-## Besitz und Sperre
+Nach dem Start kennt die App den Zustand noch nicht, denn die Zentrale
+meldet ihn erst beim nächsten Wechsel. Von selbst schaltet die App die
+Anlage weder ein noch aus.
 
-Bit 7 der Adresse entscheidet, ob eine Lok gegen die Universalhandys
-gesperrt wird: ohne Bit 7 ist sie **exklusiv** belegt und am Handy erlischt
-die rote LED, mit Bit 7 fährt man **transparent** und jedes Handy kann sie
-übernehmen.
+## Wer steuert welche Lok?
 
-**Die App fährt standardmäßig transparent (Co-Pilot).** Die Zentrale lässt
-das Interface nur **eine** Lok exklusiv sperren, so wie ein Handy nur eine
-Adresse hält; jede weitere bliebe stumm stehen. Eine Doppeltraktion oder
-zwei Fahrpulte mit zwei Loks gehen deshalb nur transparent. „Exklusiv"
-lässt sich auf der Einrichtungsseite einstellen, taugt aber nur, wenn
-höchstens eine Lok zugleich fährt.
+Eine Lok wird immer nur von einer Stelle gesteuert: von einem Fahrpult der
+App oder von einem Handy.
 
-**Zwischen den Fahrpulten der App gilt die Sperre immer**, unabhängig
-davon. Eine Lok gehört keinem, einem der Fahrpulte oder einem Handy. Wer
-eine fahrende Lok von einem anderen Fahrpult übernimmt, übernimmt sie mit
-ihrer Fahrstufe; sie hält dabei nicht an. Verliert ein Fahrpult die
-Verbindung, **fährt die Lok weiter**. Ein WLAN-Aussetzer bremst keinen Zug.
+- **Lok abgeben:** Wähle sie mit × ab, auch während der Fahrt. Sie fährt
+  weiter, und ein anderes Fahrpult oder Handy kann sie übernehmen. Eine
+  stehende Lok wird nach fünf Sekunden von selbst frei.
+- **Ein Handy übernimmt:** Das geht jederzeit. Dein Fahrpult zeigt es an und
+  ist gesperrt, bis das Handy die Lok freigibt. Dazu dort eine andere Lok
+  wählen oder den Regler fünf Sekunden auf null lassen.
+- **Vorsicht beim Übergeben an ein Handy:** Es gilt sofort die
+  Reglerstellung des Handys. Die Lok kann dadurch plötzlich schneller
+  werden oder die Richtung wechseln.
+- **Verbindung weg:** Verliert das Telefon das WLAN, **fährt die Lok
+  weiter**.
 
-**Freigegeben wird wie am Universalhandy.** Abwählen gibt die Lok sofort
-frei, auch im Lauf — so wird ein fahrender Zug an ein anderes Fahrpult oder
-ein Handy übergeben. Eine Lok, die steht, geht nach fünf Sekunden von
-selbst zurück. Eine fahrende Lok behält ihr Fahrpult unbegrenzt, auch wenn
-es die Verbindung verliert.
+**Co-Pilot oder Exklusiv?** Normalerweise fährt die App als Co-Pilot, und
+Handys dürfen Loks übernehmen. Unter *Einrichtung · Interface* lässt sich
+das mit „Exklusiv“ verhindern. Das klappt aber nur mit einer einzigen Lok,
+jede weitere bleibt stehen.
 
-**Greift ein Handy ein**, gehört die Lok ihm, bis es sie wieder freigibt.
-So lange verwirft die Zentrale wortlos alles, was die App für diese Lok
-sendet, auch transparent. Das Fahrpult zeigt dann „Handy hat Lok X
-übernommen – Steuerung erst nach Freigabe" und sperrt Regler und
-Richtungstasten. Das Handy gibt frei, indem es die Adresse wechselt oder
-den Regler fünf Sekunden auf null lässt, und sagt das mit `06 <Lok> 01` an.
-Dann gehört die Lok wieder dem Fahrpult, mit der Fahrstufe, die das Handy
-ihr gelassen hat. Ein `06 <Lok> 01` vom PC nützt nichts, es betrifft nur
-den eigenen Anspruch.
-
-Beim Übergeben an ein Handy gilt: Es legt sofort die Stellung seines
-eigenen Reglers an. An der Anlage gemessen griff ein Handy eine
-freigegebene Lok binnen einer halben Sekunde und schickte sie rückwärts,
-während sie vorwärts rollte. Das gehört zum MZS — das Fahrpult weist
-darauf hin.
-
-**Stop behält die Fahrstufen.** Die Zentrale merkt sich bei Stop jede
-Fahrstufe und fährt nach Go damit weiter; die App ebenso.
-
-Ein **Richtungswechsel läuft über einen Halt**; das ist Vorbildtreue, keine
-Notwendigkeit der Hardware.
-
-**Keine Geräte-ID nötig.** Lange galt der Speicher `0x15` des Interfaces als
-Geräte-ID, ohne die die Sperre nicht greift. Gemessen am 14. Dezember 2026
-sperrt das Interface auch mit leerem Speicher. Die Einrichtungsseite zeigt
-den Wert noch an, mit dem Hinweis, dass seine Funktion unklar ist.
-`0x14` und `0x16` zeigen keine erkennbare Wirkung.
-
-Funktionen sind Impulse ohne Rückmeldung. Die App führt einen *vermuteten*
-Zustand, den man auf der Bus-Seite zurücksetzen kann.
+Die technischen Einzelheiten stehen in der
+[Protokolldoku](docs/mzs2-protokoll.md).
 
 ## Entwicklung
 
