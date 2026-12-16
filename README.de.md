@@ -263,8 +263,8 @@ Offen sind damit keine Ausbaustufen mehr, sondern einzelne Punkte:
 - **Signale** lassen sich nur einzeln antippen oder als Teil einer
   Fahrstraße stellen; eine eigene Bedienung haben sie nicht.
 - **Rote Ausleuchtung für besetzte Gleise** ist vorgesehen, aber ungenutzt:
-  Die Anlage hat keine Gleisfreimeldung. Käme sie, wäre die Farbe frei.
-- Drei **Protokollfragen** im [Messprotokoll](docs/messprotokoll.md)
+  Die App hat keine Gleisfreimeldung.
+- **Protokollfragen** im [Messprotokoll](docs/messprotokoll.md)
 
 ## An der Anlage prüfen
 
