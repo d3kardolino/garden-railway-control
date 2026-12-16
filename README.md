@@ -45,35 +45,29 @@ browser on the network. Nothing needs to be installed on the phones.
 
 ## Quick start
 
-1. **Download** the latest version. The app is a single file; there is
-   nothing to install.
+1. **Download** the file for your system:
 
-   | System | File | Tested |
-   |---|---|---|
-   | Mac with Apple silicon | [macos-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64) | yes |
-   | Linux PC (x86-64) | [linux-amd64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) | yes |
-   | Raspberry Pi, 64-bit | [linux-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) | **no** |
-   | Raspberry Pi, 32-bit | [linux-armv7](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) | **no** |
-   | Windows 10/11 | [windows-amd64.exe](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) | **no** |
+   | System | Download |
+   |---|---|
+   | Mac (Apple silicon) | [download](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64.zip) |
+   | Windows 10/11 \* | [download](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) |
+   | Linux PC | [download](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) |
+   | Raspberry Pi \* | [64-bit](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) · [32-bit](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) |
 
-2. **Start it.** On macOS and Linux, make the file executable first, here for
-   a Mac:
+2. **Start it.** The app is not signed, so macOS and Windows warn once.
+   - **Mac:** unzip and double-click, then allow it under *System Settings ·
+     Privacy & Security · Open Anyway*.
+   - **Windows:** double-click, then *More info · Run anyway*.
+   - **Linux:** `chmod +x` the file and run it in a terminal.
 
-   ```bash
-   chmod +x garden-railway-control-macos-arm64
-   xattr -d com.apple.quarantine garden-railway-control-macos-arm64   # macOS only
-   ./garden-railway-control-macos-arm64
-   ```
+3. **Open** <http://localhost:8099> in a browser. The app starts with a
+   simulator, so no layout is needed to try it.
 
-   The programs are not signed, so macOS and Windows warn on first start. The
-   `xattr` line clears that on a Mac; on Windows choose *More info*, then
-   *Run anyway*.
+For the real layout, open *Einrichtung · Interface* (Setup · Interface),
+choose *Interface*, pick the serial port and save.
 
-3. **Open** <http://localhost:8099> in a browser.
-
-The app starts with the simulator. To drive the real layout, open
-*Einrichtung · Interface* (Setup · Interface), choose *Interface*, pick the
-serial port and save. `-addr` changes the port, `-data` the data folder.
+\* **Never tested:** the app has not yet run on Windows or on a Raspberry Pi
+(ARM Linux).
 
 ## Development
 

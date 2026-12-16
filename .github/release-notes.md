@@ -2,7 +2,7 @@
 
 | System | Datei / File | Getestet / Tested |
 |---|---|---|
-| Mac (Apple Silicon, M1 …) | `garden-railway-control-macos-arm64` | ja / yes |
+| Mac (Apple Silicon, M1 …) | `garden-railway-control-macos-arm64.zip` | ja / yes |
 | Linux-PC (x86-64) | `garden-railway-control-linux-amd64` | ja / yes |
 | Raspberry Pi, 64 Bit | `garden-railway-control-linux-arm64` | **nein / no** |
 | Raspberry Pi, 32 Bit | `garden-railway-control-linux-armv7` | **nein / no** |

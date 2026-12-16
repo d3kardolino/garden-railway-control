@@ -20,38 +20,22 @@ Oberfläche heraus. Was noch offen ist, steht unter *Ausbaustufen* und im
 
 ## Schnellstart
 
-**1. Herunterladen.** Die App ist eine einzige Datei, zu installieren ist
-nichts. Die aktuelle Version:
+1. **Herunterladen** und nach der Anleitung starten:
 
-| System | Datei | Anleitung | Getestet |
-|---|---|---|---|
-| Mac mit M-Prozessor | [macos-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64) | [macOS](docs/installation-macos.md) | ja |
-| Linux-PC (x86-64) | [linux-amd64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) | [Linux](docs/installation-linux.md) | ja |
-| Raspberry Pi, 64 Bit | [linux-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) | [Linux](docs/installation-linux.md) | **nein** |
-| Raspberry Pi, 32 Bit | [linux-armv7](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) | [Linux](docs/installation-linux.md) | **nein** |
-| Windows 10 und 11 | [windows-amd64.exe](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) | [Windows](docs/installation-windows.md) | **nein** |
+   | System | Download | Anleitung |
+   |---|---|---|
+   | Mac (M-Prozessor) | [herunterladen](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64.zip) | [Mac](docs/installation-macos.md) |
+   | Windows 10/11 \* | [herunterladen](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) | [Windows](docs/installation-windows.md) |
+   | Linux-PC | [herunterladen](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) | [Linux](docs/installation-linux.md) |
+   | Raspberry Pi \* | [64 Bit](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) · [32 Bit](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) | [Linux](docs/installation-linux.md) |
 
-> **Nicht getestet:** Die App ist noch nie unter Windows und noch nie unter
-> Linux auf ARM (Raspberry Pi) gelaufen. Diese Dateien werden nur
-> mitgebaut. Rückmeldungen sind willkommen.
+2. **Im Browser öffnen:** <http://localhost:8099>
 
-Alle Versionen stehen unter
-[Releases](https://github.com/d3kardolino/garden-railway-control/releases).
+3. **Ausprobieren.** Die App startet im Simulator, eine Anlage ist dafür
+   nicht nötig.
 
-**2. Starten.** Die Anleitung für dein System zeigt, wie. Die Programme
-sind nicht signiert, deshalb warnen macOS und Windows beim ersten Mal.
-
-**3. Im Browser öffnen:** <http://localhost:8099>, von anderen Geräten im
-WLAN unter der Adresse, die das Programm beim Start nennt.
-
-Ohne Hardware startet die App im **Simulator**: ein virtuelles 55060
-besteht die Echtheitsprüfung, beantwortet die Hardware-Abfrage und schickt
-ab und zu ein virtuelles Universalhandy auf den Bus, das sich eine Lok
-greift und wieder freigibt. Auf der Seite *Einrichtung* lässt sich auf das
-echte Interface und den seriellen Port umschalten.
-
-Die Anleitungen beschreiben jeweils für ein System alles Weitere:
-serieller Port, Telefon, Autostart, Aktualisieren und Fehlersuche.
+\* **Nicht getestet:** Unter Windows und auf dem Raspberry Pi (Linux auf
+ARM) ist die App noch nie gelaufen.
 
 ## Warum nativ und nicht nur Docker
 

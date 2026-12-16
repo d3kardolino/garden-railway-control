@@ -34,6 +34,14 @@ jobs:
         run: make test
       - name: Bauen
         run: make dist NPM_INSTALL=ci
+      - name: Mac-Programm verpacken
+        # Im ZIP bleibt das Ausführungsrecht erhalten. Ohne es ließe sich
+        # das Programm nach dem Herunterladen nicht per Doppelklick starten.
+        working-directory: dist
+        run: |
+          mv garden-railway-control-macos-arm64 garden-railway-control
+          zip garden-railway-control-macos-arm64.zip garden-railway-control
+          rm garden-railway-control
       - name: Prüfsummen
         working-directory: dist
         run: shasum -a 256 garden-railway-control-* > SHA256SUMS.txt

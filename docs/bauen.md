@@ -93,9 +93,10 @@ git push origin v1.0.0
 ```
 
 GitHub testet, baut alle fünf Programme und legt ein Release mit den
-Dateien, Prüfsummen und der Liste der Änderungen an. Schlägt ein Test oder
-Bau fehl, entsteht kein Release. Den festen Text dazu enthält
-`.github/release-notes.md`.
+Dateien, Prüfsummen und der Liste der Änderungen an. Das Mac-Programm
+steckt dort in einem ZIP, damit es sich per Doppelklick starten lässt.
+Schlägt ein Test oder Bau fehl, entsteht kein Release. Den festen Text
+dazu enthält `.github/release-notes.md`.
 
 - **Nummern:** `v1.0.1` für Fehlerbehebungen, `v1.1.0` für neue
   Funktionen, `v2.0.0`, wenn etwas Bestehendes nicht mehr passt.
@@ -114,7 +115,7 @@ letzte Tag mit angehängtem Commit.
 Über das Netz, wenn dort SSH läuft:
 
 ```bash
-scp dist/garden-railway-control-linux-amd64 DEINNAME@192.168.1.20:~/Dokumente/
+scp dist/garden-railway-control-linux-amd64 DEINNAME@192.168.1.20:garden-railway-control
 ```
 
 `DEINNAME` und die Adresse durch Benutzer und IP-Adresse des Zielgeräts
