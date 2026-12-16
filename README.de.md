@@ -31,13 +31,6 @@ ein virtuelles Universalhandy auf den Bus, das sich eine Lok greift und
 wieder freigibt. Auf der Seite *Einrichtung* lässt sich auf das echte
 Interface und den seriellen Port umschalten.
 
-Entwicklung mit Hot Reload:
-
-```bash
-go run ./cmd/garden-railway-control   # Terminal 1 – Server auf :8099
-cd web && npm run dev                 # Terminal 2 – Vite auf :5173 mit Proxy
-```
-
 ## Bauen und einrichten
 
 Die App ist **ein einziges Programm** je Plattform. Oberfläche, Simulator,
@@ -231,6 +224,24 @@ den Wert noch an, mit dem Hinweis, dass seine Funktion unklar ist.
 
 Funktionen sind Impulse ohne Rückmeldung. Die App führt einen *vermuteten*
 Zustand, den man auf der Bus-Seite zurücksetzen kann.
+
+## Entwicklung
+
+Nur für Arbeiten am Code der Oberfläche: Mit zwei Programmen
+nebeneinander erscheint jede gespeicherte Änderung sofort im Browser, ohne
+neu zu bauen.
+
+```bash
+make run                                # Terminal 1 – Server auf :8099
+cd web && npm install && npm run dev    # Terminal 2 – Oberfläche auf :5173
+```
+
+Im Browser dann <http://localhost:5173> öffnen. Alles, was die Oberfläche
+vom Server braucht, reicht Vite an Port 8099 weiter. Nach Änderungen am
+Go-Code Terminal 1 neu starten.
+
+`make run` legt seine Daten in `./data` ab, getrennt von der eigenen
+Einrichtung, und beginnt dort im Simulator.
 
 ## Tests
 
