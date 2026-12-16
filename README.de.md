@@ -21,7 +21,7 @@ Quelltext: <https://github.com/d3kardolino/garden-railway-control>
 - **Doppeltraktion**, auch mit verkehrt herum eingekuppelter Lok.
 - **Lokverwaltung** mit Namen und eigenen Bildern.
 - **Stellwerk** mit Gleisplan-Editor, Bereichen, Weichen und Fahrstraßen.
-  Auch am Handy gestellte Weichen werden angezeigt.
+  Auch am Universal-Handy gestellte Weichen werden angezeigt.
 - **Startseite** mit Betriebszustand, Verbindung und QR-Code fürs Telefon.
 - **Simulator**, um alles ohne Anlage auszuprobieren.
 - **Sicherung** der ganzen Einrichtung, eigenes App-Logo und Mitschnitt des
