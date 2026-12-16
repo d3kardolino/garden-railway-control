@@ -16,7 +16,7 @@ Für Macs mit M-Prozessor ab macOS 13.
 5. Im Browser <http://localhost:8099> öffnen. Anschließend kann in der Webapp unter **Anlage** > **Adresse** ein QR-Code geöffnet werden zum Scannen für das Smartphone.
 
 Es öffnet sich ein Terminalfenster. Solange es offen ist, läuft die App;
-zum Beenden das Fenster schließen oder "Control & C".
+zum Beenden das Fenster schließen oder "Control & c".
 
 ## 2. Mit der Anlage verbinden
 
