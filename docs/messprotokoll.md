@@ -315,19 +315,10 @@ Protokolldoku.
 
 ## Offene Fragen, die nur die Hardware beantwortet
 
-1. **Refresh fahrender Loks.** Die App frischt Fahrstufen nicht auf. Ein
-   starker Hinweis, dass das nicht nötig ist: Im Mitschnitt vom 12. Dezember
-   2026 lief Lok 21 ab 17:55 mit Stufe 5 72 Minuten lang ohne einen
-   einzigen Fahrbefehl, ohne Stop und ohne Freigabe. Ob sie dabei wirklich
-   durchgefahren ist, zeigt der Mitschnitt nicht. Bleibt eine Lok nach
-   langer Fahrt ohne neuen Befehl stehen, braucht der Scheduler einen
-   Refresh-Job. Ein eigener Dauerlauf dazu wird nach Entscheidung vom
-   14. Dezember 2026 nicht gemacht.
-2. **Sperre am 3. November.** Warum sie mit `15 FF FF 15` zunächst nicht
+1. **Sperre am 3. November.** Warum sie mit `15 FF FF 15` zunächst nicht
    griff, ist nach der Messung vom 14. Dezember offen.
-3. **Interface-Varianten.** Geprüft ist nur ein 55060, das auf `0x12` mit
-   `13 00 20 33` antwortet. Relevant wird das erst mit einem anderen
-   Interface; dann die Antwort bitte notieren.
+2. **Interface-Varianten.** Geprüft ist nur ein 55060, das auf `0x12` mit
+   `13 00 20 33` antwortet.
 
 ## Erledigte Fragen
 
