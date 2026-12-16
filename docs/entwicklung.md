@@ -1,4 +1,4 @@
-# Selbst bauen und Versionen veröffentlichen
+# Entwicklung
 
 **Zum Benutzen der App nicht nötig.** Fertige Programme gibt es unter
 [Releases](https://github.com/d3kardolino/garden-railway-control/releases/latest);
@@ -144,3 +144,61 @@ Dann die neue Datei auf die Zielgeräte kopieren. Dort muss das Programm
 
 Die Daten auf den Zielgeräten bleiben unberührt; nötige Änderungen an der
 Datenbank führt das Programm beim Start selbst durch.
+
+## 7. Oberfläche mit Hot Reload
+
+Für Arbeiten an der Oberfläche: Mit zwei Programmen nebeneinander
+erscheint jede gespeicherte Änderung sofort im Browser, ohne neu zu bauen.
+
+```bash
+make run                                # Terminal 1 – Server auf :8099
+cd web && npm install && npm run dev    # Terminal 2 – Oberfläche auf :5173
+```
+
+Im Browser dann <http://localhost:5173> öffnen. Alles, was die Oberfläche
+vom Server braucht, reicht Vite an Port 8099 weiter. Nach Änderungen am
+Go-Code Terminal 1 neu starten.
+
+`make run` legt seine Daten in `./data` ab, getrennt von der eigenen
+Einrichtung, und beginnt dort im Simulator.
+
+## 8. Tests
+
+```bash
+make test
+```
+
+Die Telegramm-Tests prüfen jedes Beispiel aus der Protokolldokumentation
+(`01 05 2F 2B`, `02 85 11 96`, `03 01 00 02`, `11 00 28 39` …). Dazu kommen
+Tests für Pacing und Priorität des Schedulers, für den Resync des
+Stream-Parsers und für die Besitz-Zustandsmaschine, sowie Integrationstests
+gegen den Simulator.
+
+## 9. Aufbau des Codes
+
+```
+cmd/garden-railway-control   Einstiegspunkt
+internal/bus                 4-Byte-Telegramme, XOR, Stream-Parser mit Resync,
+                             serieller Port, Reconnect, Sende-Scheduler
+internal/bus/sim             virtuelles 55060 inklusive virtueller Handys
+internal/station             Treiber-Interface CommandStation (herstellerneutral)
+internal/station/mzs         LGB-MZS-Treiber: Telegramme kodieren und deuten
+internal/state               Loks, Besitz/Sperre, Weichenlagen
+internal/app                 Verbindungs-Lebenszyklus, Befehle, Bus-Log
+internal/api                 REST + WebSocket
+internal/web                 eingebettetes Frontend
+web/                         React + TypeScript + Vite + Tailwind
+```
+
+Zwei Regeln tragen das Ganze:
+
+1. **Nur der Scheduler schreibt auf den Bus.** Jeder Befehl — aus dem Browser,
+   aus einem HTTP-Handler, aus einem Timer — wandert in eine Warteschlange mit
+   Priorität (Nothalt > Fahren > Weiche > Funktion > Abfrage) und festem
+   Mindestabstand. Regler-Bewegungen werden pro Lok zusammengefasst, damit die
+   Zentrale nicht einen Rückstau abarbeitet, nachdem der Finger längst weg ist.
+2. **Der Server ist die einzige Wahrheit.** Browser halten keinen eigenen
+   Zustand, sie senden Absichten und rendern, was zurückkommt.
+
+Das Protokoll des Interfaces ist in
+[mzs2-protokoll.md](mzs2-protokoll.md) beschrieben.

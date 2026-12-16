@@ -84,8 +84,7 @@ make dist                   # build for all platforms, into dist/
 ```
 
 `make dist` has to run on a Mac, because the macOS binary can only be built
-there. A Docker image in `deploy/` is meant for Linux hosts only, because
-Docker Desktop on macOS and Windows cannot pass a USB serial adapter through.
+there.
 
 ## The protocol in brief
 
@@ -111,7 +110,7 @@ The full description, measured on a real layout, is in
 
 | Document | Content |
 |---|---|
-| [docs/bauen.md](docs/bauen.md) | tools, building, publishing a release |
+| [docs/entwicklung.md](docs/entwicklung.md) | building, code structure, publishing a release |
 | [docs/installation-macos.md](docs/installation-macos.md) | setup on a Mac |
 | [docs/installation-linux.md](docs/installation-linux.md) | setup on Linux and Raspberry Pi |
 | [docs/installation-windows.md](docs/installation-windows.md) | setup on Windows |

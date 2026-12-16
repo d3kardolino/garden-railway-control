@@ -5,8 +5,9 @@
 [English version](README.md)
 
 Web-App zur Steuerung einer LGB MZS II über das PC-Interface 55060.
-Ein einzelnes Go-Binary bringt den seriellen Treiber und die komplette
-Oberfläche mit; bedient wird sie von jedem Gerät im WLAN per Browser.
+Sie läuft als ein einziges Programm auf einem Rechner an der Anlage;
+bedient wird sie per Browser von jedem Telefon, Tablet oder Computer im
+WLAN.
 
 Quelltext: <https://github.com/d3kardolino/garden-railway-control>
 
@@ -50,37 +51,7 @@ Die App ist im Einsatz und an einer echten Anlage erprobt.
    nicht nötig.
 
 \* **Nicht getestet:** Unter Windows und auf dem Raspberry Pi (Linux auf
-ARM) ist die App noch nie gelaufen da ich aktuell diese Hardware nicht habe.
-
-
-## Architektur
-
-```
-cmd/garden-railway-control   Einstiegspunkt
-internal/bus                 4-Byte-Telegramme, XOR, Stream-Parser mit Resync,
-                             serieller Port, Reconnect, Sende-Scheduler
-internal/bus/sim             virtuelles 55060 inklusive virtueller Handys
-internal/station             Treiber-Interface CommandStation (herstellerneutral)
-internal/station/mzs         LGB-MZS-Treiber: Telegramme kodieren und deuten
-internal/state               Loks, Besitz/Sperre, Weichenlagen
-internal/app                 Verbindungs-Lebenszyklus, Befehle, Bus-Log
-internal/api                 REST + WebSocket
-internal/web                 eingebettetes Frontend
-web/                         React + TypeScript + Vite + Tailwind
-```
-
-Zwei Regeln tragen das Ganze:
-
-1. **Nur der Scheduler schreibt auf den Bus.** Jeder Befehl — aus dem Browser,
-   aus einem HTTP-Handler, aus einem Timer — wandert in eine Warteschlange mit
-   Priorität (Nothalt > Fahren > Weiche > Funktion > Abfrage) und festem
-   Mindestabstand. Regler-Bewegungen werden pro Lok zusammengefasst, damit die
-   Zentrale nicht einen Rückstau abarbeitet, nachdem der Finger längst weg ist.
-2. **Der Server ist die einzige Wahrheit.** Browser halten keinen eigenen
-   Zustand, sie senden Absichten und rendern, was zurückkommt.
-
-Das Protokoll des Interfaces ist in
-[docs/mzs2-protokoll.md](docs/mzs2-protokoll.md) beschrieben.
+ARM) ist die App noch nie gelaufen, da ich diese Hardware aktuell nicht habe.
 
 ## Fahrpulte
 
@@ -157,79 +128,17 @@ jede weitere bleibt stehen.
 Die technischen Einzelheiten stehen in der
 [Protokolldoku](docs/mzs2-protokoll.md).
 
-## Entwicklung
+## Noch offen
 
-Nur nötig, wenn du am Code arbeiten oder die App selbst bauen willst.
+- **Signale** lassen sich nur einzeln oder über eine Fahrstraße stellen.
+- **Besetzte Gleise** zeigt das Stellwerk nicht an.
 
-### Selbst bauen
+## Mehr dazu
 
-Gebraucht werden Go ab 1.27 und Node.js ab 20.
-
-```bash
-make build                  # nur für diesen Rechner
-./garden-railway-control    # läuft auf http://localhost:8099
-make dist                   # alle Plattformen, landet in dist/
-```
-
-`make dist` muss auf einem Mac laufen, weil die macOS-Fassung sich nur
-dort bauen lässt. Einzelheiten und das Veröffentlichen einer neuen
-Version stehen in [docs/bauen.md](docs/bauen.md).
-
-### Oberfläche mit Hot Reload
-
-Für Arbeiten an der Oberfläche: Mit zwei Programmen nebeneinander
-erscheint jede gespeicherte Änderung sofort im Browser, ohne neu zu bauen.
-
-```bash
-make run                                # Terminal 1 – Server auf :8099
-cd web && npm install && npm run dev    # Terminal 2 – Oberfläche auf :5173
-```
-
-Im Browser dann <http://localhost:5173> öffnen. Alles, was die Oberfläche
-vom Server braucht, reicht Vite an Port 8099 weiter. Nach Änderungen am
-Go-Code Terminal 1 neu starten.
-
-`make run` legt seine Daten in `./data` ab, getrennt von der eigenen
-Einrichtung, und beginnt dort im Simulator.
-
-### Tests
-
-```bash
-make test
-```
-
-Die Telegramm-Tests prüfen jedes Beispiel aus der Protokolldokumentation
-(`01 05 2F 2B`, `02 85 11 96`, `03 01 00 02`, `11 00 28 39` …). Dazu kommen
-Tests für Pacing und Priorität des Schedulers, für den Resync des
-Stream-Parsers und für die Besitz-Zustandsmaschine, sowie Integrationstests
-gegen den Simulator.
-
-## Ausbaustufen
-
-| Stufe | Inhalt | Stand |
-|---|---|---|
-| 1 | Bus, Treiber, Simulator, Einrichtung, Bus-Debug | ✅ fertig |
-| 2 | Lokverwaltung, Fahrpult im Universalhandy-Look, Doppeltraktion | ✅ fertig |
-| 3 | Stellwerk: Gleisplan-Editor, Bereiche, Weichen schalten, Fahrstraßen | ✅ fertig |
-| 4 | Steuerungen 1–5 mit Namen, Bereichszuordnung, Sicherung, Paketierung | ✅ fertig |
-
-Aus Stufe 4 fehlt nur das ursprünglich angedachte eigene Dashboard. Der
-Block *Anlage* auf der Startseite deckt ab, wofür es gedacht war:
-Betriebszustand, Verbindung, Adresse mit QR-Code und wer gerade welche Lok
-fährt.
-
-Offen sind damit keine Ausbaustufen mehr, sondern einzelne Punkte:
-
-- **Signale** lassen sich nur einzeln antippen oder als Teil einer
-  Fahrstraße stellen; eine eigene Bedienung haben sie nicht.
-- **Rote Ausleuchtung für besetzte Gleise** ist vorgesehen, aber ungenutzt:
-  Die App hat keine Gleisfreimeldung.
-- **Protokollfragen** im [Messprotokoll](docs/messprotokoll.md)
-
-## An der Anlage prüfen
-
-Die Checkliste für eine neue Anlage steht in
-[docs/inbetriebnahme.md](docs/inbetriebnahme.md).
+- [Checkliste für eine neue Anlage](docs/inbetriebnahme.md)
+- [Protokoll des Interfaces 55060](docs/mzs2-protokoll.md)
+- [Entwicklung](docs/entwicklung.md): App selbst bauen, Aufbau des Codes,
+  neue Versionen veröffentlichen
 
 ## Lizenz
 
