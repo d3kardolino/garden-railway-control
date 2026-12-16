@@ -79,6 +79,9 @@ Zwei Regeln tragen das Ganze:
 2. **Der Server ist die einzige Wahrheit.** Browser halten keinen eigenen
    Zustand, sie senden Absichten und rendern, was zurückkommt.
 
+Das Protokoll des Interfaces ist in
+[docs/mzs2-protokoll.md](docs/mzs2-protokoll.md) beschrieben.
+
 ## Fahrpulte
 
 Fünf Steuerungen, erreichbar unter `/c/1` bis `/c/5`, nachgebaut nach dem
@@ -133,16 +136,12 @@ besteht, bleibt bestehen — dann fährt nur ihre erste Lok.
 
 ## Lokverwaltung
 
-`Einrichtung · Loks` führt eine Zeile je Adresse. Bilder kommen entweder aus
-der **Katalogbibliothek** — den Lok-Silhouetten der LGB Central Station, 48
-Pixel hoch, eine Datei je Artikelnummer, die sich aus einem Ordner
-importieren lassen — oder als eigenes Foto per Upload. Die kleinen
-Silhouetten werden pixelgenau skaliert statt weichgezeichnet, sonst wird
-Matsch daraus.
+Unter *Einrichtung · Loks* gibst du jeder Lok einen Namen und lädst ein
+Bild hoch, zum Beispiel ein eigenes Foto.
 
-Eine geschlossene Beschreibung des Protokolls — Rahmenformat, alle
-Befehle, Besitzregeln, Zeitverhalten und was in den Unterlagen falsch
-steht — liegt in [docs/mzs2-protokoll.md](docs/mzs2-protokoll.md).
+**Tipp:** Passende Bilder vieler Modelle bietet LGB als
+[Lokbilder für die Central Station](https://www.lgb.de/service/technische-informationen/lokbilder)
+zum Herunterladen an.
 
 ## Betriebszustand der Zentrale
 

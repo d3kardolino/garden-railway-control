@@ -22,8 +22,7 @@ browser on the network. Nothing needs to be installed on the phones.
   exclusively. It always knows who is driving which loco, and a loco keeps
   running when a phone drops off the Wi-Fi.
 - **Double heading** in software, including locos coupled the wrong way round.
-- **Locomotive roster** with pictures: your own photos, or loco icons imported
-  from a folder.
+- **Locomotive roster** with names and your own pictures.
 - **Interlocking panel**: track plan editor, areas, turnouts and routes, styled
   after a German relay interlocking. Turnouts thrown on a handheld show up too.
 - **Start page** with Go/Stop of the whole layout, connection state, and the
