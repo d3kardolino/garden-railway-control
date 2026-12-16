@@ -50,7 +50,7 @@ Die App ist im Einsatz und an einer echten Anlage erprobt.
    nicht nötig.
 
 \* **Nicht getestet:** Unter Windows und auf dem Raspberry Pi (Linux auf
-ARM) ist die App noch nie gelaufen.
+ARM) ist die App noch nie gelaufen da ich aktuell diese Hardware nicht habe.
 
 
 ## Architektur
