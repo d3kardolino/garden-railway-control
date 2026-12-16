@@ -1,8 +1,9 @@
 # Garden Railway Control auf einem Mac einrichten
 
 Für einen Mac mit **M-Prozessor** unter macOS 13 oder neuer. Gebraucht
-wird allein die Datei `garden-railway-control-macos-arm64`; gebaut wird sie auf dem
-Entwicklungsrechner, siehe [bauen.md](bauen.md).
+wird allein die Datei
+[`garden-railway-control-macos-arm64`](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64)
+aus dem [aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest).
 
 Auf dem Mac ist **nichts zu installieren** — kein Go, kein Node, keine
 Laufzeitumgebung.
@@ -17,20 +18,20 @@ chmod +x garden-railway-control-macos-arm64
 ```
 
 **macOS wird beim ersten Start meckern**, das Programm stamme von einem
-unbekannten Entwickler — es ist nicht signiert. Entweder im Finder
-rechtsklicken, *Öffnen* wählen und bestätigen, oder einmalig:
+unbekannten Entwickler — es ist nicht signiert. Einmalig freigeben:
 
 ```bash
 xattr -d com.apple.quarantine garden-railway-control-macos-arm64
 ```
 
-Hast du die Datei auf diesem Mac selbst gebaut, entfällt das: Dann trägt
-sie keine Quarantäne-Markierung.
+Ohne Terminal geht es auch: nach dem abgelehnten Start in
+*Systemeinstellungen · Datenschutz & Sicherheit* auf *Dennoch öffnen*
+klicken. Eine selbst gebaute Datei braucht das nicht.
 
 Das Programm meldet:
 
 ```
-Garden Railway Control läuft auf http://localhost:8099 (Zentrale: Simulator)
+Garden Railway Control v1.0.0 läuft auf http://localhost:8099 (Zentrale: Simulator)
   im Netzwerk erreichbar unter http://192.168.1.20:8099
 ```
 
@@ -160,13 +161,15 @@ Benutzersitzung haben.
 
 ## 6. Aktualisieren
 
-Erst anhalten, dann tauschen — eine laufende Datei lässt sich nicht
+Die neue Datei aus dem [aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest)
+laden. Erst anhalten, dann tauschen — eine laufende Datei lässt sich nicht
 überschreiben.
 
 ```bash
 pkill -f garden-railway-control
 cp /pfad/zur/neuen/garden-railway-control-macos-arm64 .
 chmod +x garden-railway-control-macos-arm64
+xattr -d com.apple.quarantine garden-railway-control-macos-arm64
 ./garden-railway-control-macos-arm64
 ```
 
@@ -174,7 +177,7 @@ Mit eingerichtetem Autostart statt `pkill` und Neustart:
 
 ```bash
 launchctl bootout gui/$(id -u)/garden-railway-control
-# Datei tauschen
+# Datei tauschen, dann chmod und xattr wie oben
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/garden-railway-control.plist
 ```
 

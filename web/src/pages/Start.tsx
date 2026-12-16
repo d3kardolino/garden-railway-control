@@ -22,6 +22,14 @@ export default function Start() {
       .catch(() => setUrls([]));
   }, []);
 
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    fetch("/api/version")
+      .then((r) => r.json())
+      .then((d) => setVersion(d.version ?? ""))
+      .catch(() => setVersion(""));
+  }, []);
+
   const atHandheld = Object.values(locos).filter((l) => l.owner.kind === "handheld").length;
   const addresses = (caps?.maxLocoAddr ?? 22) - (caps?.minLocoAddr ?? 0) + 1;
 
@@ -130,6 +138,12 @@ export default function Start() {
               {atHandheld === 0 ? "keine Lok" : `${atHandheld} Lok${atHandheld > 1 ? "s" : ""}`}
             </span>
           </div>
+          {version && (
+            <div className="card-row">
+              <span className="text-sm text-black/55">Version</span>
+              <span className="ml-auto text-right text-sm">{version}</span>
+            </div>
+          )}
         </div>
       </section>
 

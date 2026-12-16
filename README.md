@@ -39,27 +39,56 @@ browser on the network. Nothing needs to be installed on the phones.
   USB–serial adapter if the computer has no serial port (an FTDI adapter is
   known to work).
 - A computer that stays on near the layout: a Mac with Apple silicon, a Linux
-  PC or Raspberry Pi, or Windows 10/11. The Windows guide has not yet been
-  tried on a real Windows machine.
+  PC or Raspberry Pi, or Windows 10/11. **The app has never been tested on
+  Windows or on ARM Linux (Raspberry Pi).**
 - Phones or tablets with a current browser.
 
 ## Quick start
 
-Building needs Go 1.27 or newer and Node.js 20 or newer.
+1. **Download** the latest version. The app is a single file; there is
+   nothing to install.
 
-```bash
-make build                  # build the web UI and embed it in the binary
-./garden-railway-control    # serves http://localhost:8099
-```
+   | System | File | Tested |
+   |---|---|---|
+   | Mac with Apple silicon | [macos-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64) | yes |
+   | Linux PC (x86-64) | [linux-amd64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) | yes |
+   | Raspberry Pi, 64-bit | [linux-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) | **no** |
+   | Raspberry Pi, 32-bit | [linux-armv7](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) | **no** |
+   | Windows 10/11 | [windows-amd64.exe](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) | **no** |
+
+2. **Start it.** On macOS and Linux, make the file executable first, here for
+   a Mac:
+
+   ```bash
+   chmod +x garden-railway-control-macos-arm64
+   xattr -d com.apple.quarantine garden-railway-control-macos-arm64   # macOS only
+   ./garden-railway-control-macos-arm64
+   ```
+
+   The programs are not signed, so macOS and Windows warn on first start. The
+   `xattr` line clears that on a Mac; on Windows choose *More info*, then
+   *Run anyway*.
+
+3. **Open** <http://localhost:8099> in a browser.
 
 The app starts with the simulator. To drive the real layout, open
 *Einrichtung · Interface* (Setup · Interface), choose *Interface*, pick the
 serial port and save. `-addr` changes the port, `-data` the data folder.
 
-`make dist` cross-compiles for macOS (Apple silicon), Linux (amd64, arm64,
-armv7) and Windows; the macOS binary has to be built on a Mac. A Docker image
-in `deploy/` is meant for Linux hosts only, because Docker Desktop on macOS
-and Windows cannot pass a USB serial adapter through.
+## Development
+
+Only needed if you want to work on the code or build the app yourself.
+Building needs Go 1.27 or newer and Node.js 20 or newer.
+
+```bash
+make build                  # build for this computer
+./garden-railway-control    # serves http://localhost:8099
+make dist                   # build for all platforms, into dist/
+```
+
+`make dist` has to run on a Mac, because the macOS binary can only be built
+there. A Docker image in `deploy/` is meant for Linux hosts only, because
+Docker Desktop on macOS and Windows cannot pass a USB serial adapter through.
 
 ## The protocol in brief
 
@@ -85,7 +114,7 @@ The full description, measured on a real layout, is in
 
 | Document | Content |
 |---|---|
-| [docs/bauen.md](docs/bauen.md) | tools, building, distributing, updating |
+| [docs/bauen.md](docs/bauen.md) | tools, building, publishing a release |
 | [docs/installation-macos.md](docs/installation-macos.md) | setup on a Mac |
 | [docs/installation-linux.md](docs/installation-linux.md) | setup on Linux and Raspberry Pi |
 | [docs/installation-windows.md](docs/installation-windows.md) | setup on Windows |

@@ -22,6 +22,9 @@ type Server struct {
 	// Addr ist die Adresse, auf der der Server hört — nötig, um den
 	// Geräten im Heimnetz zu sagen, wie sie ihn erreichen.
 	Addr string
+
+	// Version ist die Version des Programms, etwa v1.0.0.
+	Version string
 }
 
 // Routes builds the HTTP mux.
@@ -41,6 +44,9 @@ func (s *Server) Routes() http.Handler {
 	s.routesBundle(mux)
 	s.routesLogo(mux)
 	mux.HandleFunc("GET /api/addresses", s.handleAddresses)
+	mux.HandleFunc("GET /api/version", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]string{"version": s.Version})
+	})
 
 	if s.Static != nil {
 		mux.Handle("/", s.Static)

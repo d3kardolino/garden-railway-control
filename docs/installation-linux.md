@@ -1,8 +1,13 @@
 # Garden Railway Control unter Linux
 
 Für Zorin OS, Ubuntu, Debian, Linux Mint und Raspberry Pi OS. Gebraucht
-wird nur die fertige Programmdatei, gebaut auf dem Mac (siehe
-[bauen.md](bauen.md)). Sonst ist nichts zu installieren.
+wird nur die fertige Programmdatei aus dem
+[aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest).
+Sonst ist nichts zu installieren.
+
+> **Auf ARM nicht getestet:** Auf einem Linux-PC (x86-64) ist die App im
+> Einsatz. Auf einem Raspberry Pi oder einem anderen ARM-Rechner ist sie
+> **noch nie gelaufen**; diese Dateien werden nur mitgebaut.
 
 ## 1. Die richtige Datei
 
@@ -12,11 +17,11 @@ uname -m
 
 | Ausgabe | Datei |
 |---|---|
-| `x86_64` (normaler PC, auch Zorin) | `garden-railway-control-linux-amd64` |
-| `aarch64` (Raspberry Pi 4/5) | `garden-railway-control-linux-arm64` |
-| `armv7l` (ältere Pi) | `garden-railway-control-linux-armv7` |
+| `x86_64` (normaler PC, auch Zorin) | [`garden-railway-control-linux-amd64`](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) |
+| `aarch64` (Raspberry Pi 4/5) | [`garden-railway-control-linux-arm64`](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) |
+| `armv7l` (ältere Pi) | [`garden-railway-control-linux-armv7`](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) |
 
-Die Datei in den Ordner **Dokumente** legen. Die Beispiele unten gehen
+Die Datei herunterladen und in den Ordner **Dokumente** legen. Die Beispiele unten gehen
 von `~/Dokumente/garden-railway-control-linux-amd64` aus.
 
 ## 2. Einmalig vorbereiten
@@ -113,7 +118,8 @@ findet der Autostart sie nicht.
 systemctl --user stop garden-railway-control
 ```
 
-Neue Datei nach `~/Dokumente` kopieren und dabei die alte ersetzen, dann:
+Neue Datei aus dem [aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest)
+laden, nach `~/Dokumente` kopieren und dabei die alte ersetzen, dann:
 
 ```bash
 chmod +x ~/Dokumente/garden-railway-control-linux-amd64

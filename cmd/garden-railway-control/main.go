@@ -26,13 +26,22 @@ import (
 	"github.com/d3kardolino/garden-railway-control/internal/web"
 )
 
+// version is the Git tag the binary was built from; the Makefile sets it.
+var version = "dev"
+
 func main() {
 	// 8099 statt des üblichen 8080: Daran hängen Entwicklungsserver,
 	// Proxies und manches mehr. Dieser Dienst läuft dauerhaft im
 	// Hintergrund und soll sich nicht mit ihnen streiten.
 	addr := flag.String("addr", ":8099", "Adresse, auf der die Web-App hört")
 	dataDir := flag.String("data", defaultDataDir(), "Verzeichnis für Datenbank und Bilder")
+	showVersion := flag.Bool("version", false, "Version anzeigen und beenden")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
 
 	if err := run(*addr, *dataDir); err != nil {
 		log.Fatal(err)
@@ -82,7 +91,7 @@ func run(addr, dataDir string) error {
 	defer stop()
 	manager.Start(ctx)
 
-	srv := &api.Server{Manager: manager, Hub: h, Static: web.Handler(), Addr: addr}
+	srv := &api.Server{Manager: manager, Hub: h, Static: web.Handler(), Addr: addr, Version: version}
 	httpSrv := &http.Server{
 		Addr:              addr,
 		Handler:           srv.Routes(),
@@ -102,7 +111,7 @@ func run(addr, dataDir string) error {
 	if cfg.Simulated {
 		mode = "Simulator"
 	}
-	log.Printf("Garden Railway Control läuft auf http://localhost%s (Zentrale: %s)", addr, mode)
+	log.Printf("Garden Railway Control %s läuft auf http://localhost%s (Zentrale: %s)", version, addr, mode)
 	for _, u := range api.LANURLs(addr) {
 		log.Printf("  im Netzwerk erreichbar unter %s", u)
 	}

@@ -1,15 +1,15 @@
 # Garden Railway Control unter Windows einrichten
 
 Für Windows 10 und 11 auf x86-64. Gebraucht wird allein die Datei
-`garden-railway-control-windows-amd64.exe`; gebaut wird sie auf dem Mac, siehe
-[bauen.md](bauen.md).
+[`garden-railway-control-windows-amd64.exe`](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe)
+aus dem [aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest).
 
 Auf dem Windows-Rechner ist **nichts zu installieren** — kein Go, kein
 Node, keine Laufzeitumgebung.
 
-> Diese Anleitung ist anhand der Programmeigenschaften geschrieben, aber
-> **nicht auf einem Windows-Rechner durchgespielt** worden. Die Schritte
-> sind Windows-Standard; sollte etwas abweichen, bitte melden.
+> **Nicht getestet:** Die App ist **noch nie auf einem Windows-Rechner
+> gelaufen**, die Datei wird nur mitgebaut. Auch diese Anleitung ist
+> nicht durchgespielt. Sollte etwas abweichen, bitte melden.
 
 ## 1. Starten
 
@@ -21,7 +21,7 @@ Ein Doppelklick genügt. Es öffnet sich ein Konsolenfenster mit der
 Startmeldung:
 
 ```
-Garden Railway Control läuft auf http://localhost:8099 (Zentrale: Simulator)
+Garden Railway Control v1.0.0 läuft auf http://localhost:8099 (Zentrale: Simulator)
   im Netzwerk erreichbar unter http://192.168.1.20:8099
 ```
 
@@ -135,7 +135,8 @@ Benutzung.
 
 1. Konsolenfenster schließen, oder bei Aufgabenplanung:
    `schtasks /end /tn "Garden Railway Control"`
-2. neue `.exe` an denselben Ort kopieren
+2. neue `.exe` aus dem [aktuellen Release](https://github.com/d3kardolino/garden-railway-control/releases/latest)
+   an denselben Ort kopieren
 3. wieder starten
 
 Die Daten bleiben unberührt.

@@ -1,0 +1,69 @@
+# Baut die Programme für alle Plattformen.
+#
+# Ein Tag wie v1.0.0 veröffentlicht daraus ein Release mit den Dateien zum
+# Herunterladen. Von Hand gestartet (Actions · Release · Run workflow) ist es
+# ein Probelauf: Die Dateien hängen dann nur am Lauf, veröffentlicht wird nichts.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Ein Mac mit M-Prozessor: Nur dort entsteht die macOS-Fassung, weil das
+    # Auflisten der seriellen Ports cgo braucht. Die anderen Plattformen
+    # übersetzt Go von hier aus mit.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # git describe braucht die Tags
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tests
+        run: make test
+      - name: Bauen
+        run: make dist NPM_INSTALL=ci
+      - name: Prüfsummen
+        working-directory: dist
+        run: shasum -a 256 garden-railway-control-* > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: programme
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: programme
+          path: dist
+      - name: Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Ein Tag mit Bindestrich, etwa v1.1.0-beta1, gilt als Vorabversion.
+          extra=()
+          case "$TAG" in *-*) extra+=(--prerelease) ;; esac
+          gh release create "$TAG" dist/* --verify-tag --title "$TAG" \
+            --notes-file .github/release-notes.md --generate-notes "${extra[@]}"

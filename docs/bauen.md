@@ -1,10 +1,11 @@
-# Bauen auf dem Mac
+# Selbst bauen und Versionen veröffentlichen
 
-Gebaut wird **nur hier**, auf dem Entwicklungsrechner. Die fertigen
-Programmdateien werden danach auf die Zielgeräte kopiert; dort ist weder
-Go noch Node noch sonst etwas nötig.
+**Zum Benutzen der App nicht nötig.** Fertige Programme gibt es unter
+[Releases](https://github.com/d3kardolino/garden-railway-control/releases/latest);
+hier geht es um die Entwicklung. Die Schritte gelten für einen Mac, denn
+nur dort lassen sich alle Plattformen auf einmal bauen.
 
-Für das Einrichten auf einem Zielgerät siehe
+Für das Einrichten auf einem Gerät siehe
 [macOS](installation-macos.md), [Linux](installation-linux.md) oder
 [Windows](installation-windows.md).
 
@@ -33,16 +34,10 @@ node --version  # 20 oder neuer
 
 ## 2. Quelltext holen
 
-Das Projekt liegt in einem privaten Repository:
-
 ```bash
-gh auth login                                           # einmalig je Rechner
 git clone https://github.com/d3kardolino/garden-railway-control.git
 cd garden-railway-control
 ```
-
-Ohne das GitHub-Werkzeug tut es auch ein Personal Access Token oder ein
-hinterlegter SSH-Schlüssel.
 
 ## 3. Bauen
 
@@ -87,7 +82,34 @@ make test
 > schaltet Go cgo ab. Wird es gebraucht, geht es mit
 > `CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 CC="clang -arch x86_64" go build`.
 
-## 4. Auf die Zielgeräte bringen
+## 4. Eine Version veröffentlichen
+
+Das übernimmt GitHub (`.github/workflows/release.yml`). Es genügt, den
+gewünschten Stand mit einer Versionsnummer zu versehen:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub testet, baut alle fünf Programme und legt ein Release mit den
+Dateien, Prüfsummen und der Liste der Änderungen an. Schlägt ein Test oder
+Bau fehl, entsteht kein Release. Den festen Text dazu enthält
+`.github/release-notes.md`.
+
+- **Nummern:** `v1.0.1` für Fehlerbehebungen, `v1.1.0` für neue
+  Funktionen, `v2.0.0`, wenn etwas Bestehendes nicht mehr passt.
+- **Vorabversion:** Mit Bindestrich, etwa `v1.1.0-beta1`, wird das Release
+  als Vorabversion markiert. Die Download-Links der README zeigen weiter
+  auf die letzte fertige Version.
+- **Probelauf:** Auf GitHub unter *Actions · Release · Run workflow*. Die
+  Dateien hängen dann nur am Lauf, veröffentlicht wird nichts.
+
+Welche Version läuft, zeigen die Startseite im Block *Anlage*, die
+Startmeldung und `-version`. Zwischen zwei Versionen steht dort der
+letzte Tag mit angehängtem Commit.
+
+## 5. Einen eigenen Bau auf ein Gerät bringen
 
 Über das Netz, wenn dort SSH läuft:
 
@@ -106,7 +128,7 @@ gern verloren:
 - **Nichts weiter.** Die Datei ist in sich geschlossen; Konfiguration und
   Daten entstehen auf dem Zielgerät neu.
 
-## 5. Aktualisieren
+## 6. Eigenen Bau aktualisieren
 
 ```bash
 cd garden-railway-control

@@ -20,45 +20,38 @@ Oberfläche heraus. Was noch offen ist, steht unter *Ausbaustufen* und im
 
 ## Schnellstart
 
-```bash
-make build                  # Frontend bauen und ins Binary einbetten
-./garden-railway-control    # läuft auf http://localhost:8099
-```
+**1. Herunterladen.** Die App ist eine einzige Datei, zu installieren ist
+nichts. Die aktuelle Version:
+
+| System | Datei | Anleitung | Getestet |
+|---|---|---|---|
+| Mac mit M-Prozessor | [macos-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-macos-arm64) | [macOS](docs/installation-macos.md) | ja |
+| Linux-PC (x86-64) | [linux-amd64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-amd64) | [Linux](docs/installation-linux.md) | ja |
+| Raspberry Pi, 64 Bit | [linux-arm64](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-arm64) | [Linux](docs/installation-linux.md) | **nein** |
+| Raspberry Pi, 32 Bit | [linux-armv7](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-linux-armv7) | [Linux](docs/installation-linux.md) | **nein** |
+| Windows 10 und 11 | [windows-amd64.exe](https://github.com/d3kardolino/garden-railway-control/releases/latest/download/garden-railway-control-windows-amd64.exe) | [Windows](docs/installation-windows.md) | **nein** |
+
+> **Nicht getestet:** Die App ist noch nie unter Windows und noch nie unter
+> Linux auf ARM (Raspberry Pi) gelaufen. Diese Dateien werden nur
+> mitgebaut. Rückmeldungen sind willkommen.
+
+Alle Versionen stehen unter
+[Releases](https://github.com/d3kardolino/garden-railway-control/releases).
+
+**2. Starten.** Die Anleitung für dein System zeigt, wie. Die Programme
+sind nicht signiert, deshalb warnen macOS und Windows beim ersten Mal.
+
+**3. Im Browser öffnen:** <http://localhost:8099>, von anderen Geräten im
+WLAN unter der Adresse, die das Programm beim Start nennt.
 
 Ohne Hardware startet die App im **Simulator**: ein virtuelles 55060
-besteht die Echtheitsprüfung, beantwortet die Hardware-Abfrage und schickt ab und zu
-ein virtuelles Universalhandy auf den Bus, das sich eine Lok greift und
-wieder freigibt. Auf der Seite *Einrichtung* lässt sich auf das echte
-Interface und den seriellen Port umschalten.
+besteht die Echtheitsprüfung, beantwortet die Hardware-Abfrage und schickt
+ab und zu ein virtuelles Universalhandy auf den Bus, das sich eine Lok
+greift und wieder freigibt. Auf der Seite *Einrichtung* lässt sich auf das
+echte Interface und den seriellen Port umschalten.
 
-## Bauen und einrichten
-
-Die App ist **ein einziges Programm** je Plattform. Oberfläche, Simulator,
-Protokolltreiber und Datenbankmotor stecken darin; auf dem Zielgerät ist
-nichts zu installieren.
-
-**Gebaut wird nur auf dem Mac**, die fertigen Dateien werden auf die
-Geräte kopiert:
-
-```bash
-make build        # dieser Mac
-make dist         # alle Plattformen, landet in dist/
-```
-
-| Dokument | Inhalt |
-|---|---|
-| [docs/bauen.md](docs/bauen.md) | Werkzeuge, Bauen, Verteilen, Aktualisieren |
-| [docs/installation-macos.md](docs/installation-macos.md) | Mac mit M-Prozessor |
-| [docs/installation-linux.md](docs/installation-linux.md) | Ubuntu, Zorin, Debian, Raspberry Pi |
-| [docs/installation-windows.md](docs/installation-windows.md) | Windows 10 und 11 |
-
-Jede Einrichtungsanleitung steht für sich: Programmdatei, Start, serieller
-Port, Telefon, Autostart, Aktualisieren und Fehlersuche — nur für das eine
-System.
-
-Zum Ausprobieren ohne Hardware genügt `make run`: Ein virtuelles 55060
-beantwortet die Abfragen und schickt ab und zu ein virtuelles
-Universalhandy auf den Bus, das sich eine Lok greift und wieder freigibt.
+Die Anleitungen beschreiben jeweils für ein System alles Weitere:
+serieller Port, Telefon, Autostart, Aktualisieren und Fehlersuche.
 
 ## Warum nativ und nicht nur Docker
 
@@ -67,10 +60,6 @@ USB-Seriell-Adapter durchreichen — genau den braucht das 55060. Deshalb ist
 das native Binary die Grundlage; das Docker-Image (`deploy/`) ist zusätzlich
 für den Dauerbetrieb auf einem Raspberry Pi oder Linux-Server gedacht, wo
 `--device=/dev/ttyUSB0` funktioniert.
-
-`make dist` baut Binaries für macOS (Apple Silicon), Linux
-(amd64/arm64/armv7) und Windows. Cross-Compile bleibt trivial, weil weder der
-Serial- noch der SQLite-Treiber cgo braucht.
 
 ## Architektur
 
@@ -227,9 +216,26 @@ Zustand, den man auf der Bus-Seite zurücksetzen kann.
 
 ## Entwicklung
 
-Nur für Arbeiten am Code der Oberfläche: Mit zwei Programmen
-nebeneinander erscheint jede gespeicherte Änderung sofort im Browser, ohne
-neu zu bauen.
+Nur nötig, wenn du am Code arbeiten oder die App selbst bauen willst.
+
+### Selbst bauen
+
+Gebraucht werden Go ab 1.27 und Node.js ab 20.
+
+```bash
+make build                  # nur für diesen Rechner
+./garden-railway-control    # läuft auf http://localhost:8099
+make dist                   # alle Plattformen, landet in dist/
+```
+
+`make dist` muss auf einem Mac laufen, weil die macOS-Fassung sich nur
+dort bauen lässt. Einzelheiten und das Veröffentlichen einer neuen
+Version stehen in [docs/bauen.md](docs/bauen.md).
+
+### Oberfläche mit Hot Reload
+
+Für Arbeiten an der Oberfläche: Mit zwei Programmen nebeneinander
+erscheint jede gespeicherte Änderung sofort im Browser, ohne neu zu bauen.
 
 ```bash
 make run                                # Terminal 1 – Server auf :8099
@@ -243,7 +249,7 @@ Go-Code Terminal 1 neu starten.
 `make run` legt seine Daten in `./data` ab, getrennt von der eigenen
 Einrichtung, und beginnt dort im Simulator.
 
-## Tests
+### Tests
 
 ```bash
 make test
