@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import LocoImage from "../components/LocoImage";
 import { useAppState } from "../lib/bus";
 import { useRoster } from "../lib/roster";
@@ -96,8 +96,7 @@ function ImageChooser({
           ))}
           {shown.length === 0 && (
             <p className="col-span-full text-sm text-black/60">
-              Keine Bilder. Die LGB-Katalogbilder lassen sich weiter unten auf dieser Seite
-              importieren.
+              Keine Bilder. Weiter unten auf dieser Seite kannst du die LGB-Lokbilder hochladen.
             </p>
           )}
         </div>
@@ -106,35 +105,43 @@ function ImageChooser({
   );
 }
 
+/** The LGB pictures as a set: the zip from LGB's website, or the pictures out
+ *  of it. Safari unpacks a zip by itself and leaves only the folder, so both
+ *  have to work. */
 function LibraryImport({ count, onDone }: { count: number; onDone: () => void }) {
-  const [dir, setDir] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
 
-  const run = async (path: string) => {
+  const upload = async (files: FileList) => {
     setBusy(true);
-    setMessage("");
+    setMessage(null);
     try {
-      const res = await fetch("/api/library/import", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dir: path }),
-      });
-      const body = (await res.json()) as { imported?: number; error?: string };
+      const form = new FormData();
+      for (const f of files) form.append("file", f);
+      const res = await fetch("/api/library/import", { method: "POST", body: form });
+      const body = (await res.json()) as { imported?: number; known?: number; error?: string };
       if (!res.ok) throw new Error(body.error ?? "Fehler");
-      setMessage(`${body.imported} Bilder importiert.`);
+      const { imported = 0, known = 0 } = body;
+      const added = imported === 1 ? "1 Bild hochgeladen." : `${imported} Bilder hochgeladen.`;
+      const skipped = known === 1 ? "1 Bild war schon da." : `${known} Bilder waren schon da.`;
+      setMessage({
+        ok: true,
+        text: [imported > 0 && added, known > 0 && skipped].filter(Boolean).join(" "),
+      });
       onDone();
     } catch (e) {
-      setMessage((e as Error).message);
+      setMessage({ ok: false, text: `Das hat nicht geklappt: ${(e as Error).message}.` });
     } finally {
       setBusy(false);
+      if (input.current) input.current.value = "";
     }
   };
 
   const clear = async () => {
     setBusy(true);
     await fetch("/api/library", { method: "DELETE" });
-    setMessage("Katalogbilder entfernt.");
+    setMessage({ ok: true, text: "LGB-Lokbilder gelöscht." });
     onDone();
     setBusy(false);
   };
@@ -143,34 +150,50 @@ function LibraryImport({ count, onDone }: { count: number; onDone: () => void })
     <section className="card space-y-3 p-4">
       <h2 className="font-bold">Bildbibliothek</h2>
       <p className="text-sm text-black/60">
-        {count > 0
-          ? `${count} Katalogbilder sind importiert.`
-          : "Noch keine Katalogbilder importiert."}{" "}
-        Gemeint sind die Lok-Silhouetten der LGB Central Station: 48 Pixel hoch, eine Datei je
-        Artikelnummer. Eigene Fotos lassen sich beim Bearbeiten einer Lok direkt hochladen.
+        Hier kannst du die LGB-Lokbilder der Märklin Central Station hochladen. LGB bietet sie{" "}
+        <a
+          href="https://www.lgb.de/service/technische-informationen/lokbilder"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-lgb-red underline"
+        >
+          zum Herunterladen
+        </a>{" "}
+        an. Wähle danach hier die ZIP-Datei aus. Ist sie schon entpackt, wähle alle Bilder im Ordner
+        aus.
       </p>
+      <p className="text-sm text-black/60">
+        Eigene Fotos lädst du oben direkt bei der Lok hoch. Klicke dafür auf ihr Bild.
+      </p>
+      {count > 0 && <p className="text-sm">LGB-Lokbilder in der Bibliothek: {count}</p>}
       <div className="flex flex-wrap gap-2">
         <input
-          value={dir}
-          onChange={(e) => setDir(e.target.value)}
-          placeholder="Ordner auf diesem Rechner, z. B. /Users/…/Lokbilder"
-          className="min-w-64 flex-1 input"
+          ref={input}
+          type="file"
+          multiple
+          accept=".zip,application/zip,image/png,image/jpeg,image/gif"
+          className="hidden"
+          onChange={(e) => {
+            if (e.target.files?.length) void upload(e.target.files);
+          }}
         />
         <button
           type="button"
-          disabled={busy || !dir.trim()}
-          className="btn px-4 py-2 text-sm disabled:opacity-40"
-          onClick={() => void run(dir.trim())}
+          disabled={busy}
+          className="btn btn-primary"
+          onClick={() => input.current?.click()}
         >
-          Importieren
+          {busy ? "Lädt …" : "ZIP oder Bilder auswählen"}
         </button>
         {count > 0 && (
-          <button type="button" disabled={busy} className="btn px-4 py-2 text-sm" onClick={clear}>
-            Katalogbilder löschen
+          <button type="button" disabled={busy} className="btn" onClick={() => void clear()}>
+            LGB-Lokbilder löschen
           </button>
         )}
       </div>
-      {message && <p className="text-sm">{message}</p>}
+      {message && (
+        <p className={`text-sm ${message.ok ? "text-green-700" : "text-lgb-red"}`}>{message.text}</p>
+      )}
     </section>
   );
 }

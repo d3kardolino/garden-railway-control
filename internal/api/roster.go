@@ -196,23 +196,6 @@ func (s *Server) handleImageFile(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (s *Server) handleImportLibrary(w http.ResponseWriter, r *http.Request) {
-	var body struct {
-		Dir string `json:"dir"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-		writeErr(w, http.StatusBadRequest, err)
-		return
-	}
-	n, err := s.Manager.ImportLibrary(body.Dir)
-	if err != nil {
-		writeErr(w, http.StatusBadRequest, err)
-		return
-	}
-	s.Hub.Broadcast(map[string]any{"type": "rosterChanged"})
-	writeJSON(w, http.StatusOK, map[string]int{"imported": n})
-}
-
 func (s *Server) handleClearLibrary(w http.ResponseWriter, r *http.Request) {
 	n, err := s.Manager.ClearLibrary()
 	if err != nil {
