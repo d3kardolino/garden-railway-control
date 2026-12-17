@@ -15,11 +15,9 @@ import (
 // handleWS upgrades to a websocket, sends a full snapshot and then streams
 // deltas. Commands arrive on the same socket.
 func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
-	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
-		// Same-origin is the normal case; a tablet opening the app by IP is
-		// still same-origin. Other origins have no business here.
-		OriginPatterns: []string{"*"},
-	})
+	// Without options Accept only takes pages served by this very address. A
+	// tablet opening the app by IP is one of them; foreign web pages are not.
+	conn, err := websocket.Accept(w, r, nil)
 	if err != nil {
 		return
 	}

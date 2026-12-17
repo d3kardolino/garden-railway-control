@@ -51,7 +51,12 @@ func (s *Server) Routes() http.Handler {
 	if s.Static != nil {
 		mux.Handle("/", s.Static)
 	}
-	return mux
+
+	// The app has no password on purpose. Any web page opened by anyone on
+	// the network could therefore send commands through that person's
+	// browser; this turns such requests away. The websocket is a GET and
+	// checks the origin itself, see handleWS.
+	return http.NewCrossOriginProtection().Handler(mux)
 }
 
 func writeJSON(w http.ResponseWriter, code int, v any) {

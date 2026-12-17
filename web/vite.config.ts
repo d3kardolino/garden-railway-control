@@ -14,7 +14,9 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      "/api": "http://localhost:8099",
+      // Not the short form: it would rewrite the Host header, and the app
+      // only takes requests whose origin matches it.
+      "/api": { target: "http://localhost:8099" },
       "/ws": { target: "ws://localhost:8099", ws: true },
     },
   },
