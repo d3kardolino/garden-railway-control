@@ -11,7 +11,7 @@ Mitschneiden des Busverkehrs, in zwei Schritten:
    und Zentrale selbst mitgeschnitten und daraus eine erste Beschreibung
    der Telegramme abgeleitet. Sie war die Grundlage der Software.
 2. **Die Messungen im Projekt.** Am 3. bis 5. November 2026 wurde diese
-   Beschreibung an der Anlage Punkt für Punkt nachgeprüft: Zentrale 55006
+   Beschreibung an der Anlage Punkt für Punkt nachgeprüft: Zentrale 55005
    mit Interface 55060 (Antwort auf `0x12`: `13 00 20 33`), gegen zwei
    Universalhandys 55015, Mitschnitt in beide Richtungen. Am 13. und
    14. Dezember 2026 kamen weitere Messungen hinzu.

@@ -30,9 +30,12 @@ Quelltext: <https://github.com/d3kardolino/garden-railway-control>
 
 | Fahrpult | Stellwerk |
 |---|---|
-| <img src="docs/bilder/fahrpult.png" alt="Fahrpult" width="400"> | <img src="docs/bilder/stellwerk.png" alt="Stellwerk" width="400"> |
+| <img src="docs/bilder/fahrpult.png" alt="Fahrpult" width="300"> | <img src="docs/bilder/stellwerk.png" alt="Stellwerk" width="300"> |
 
 Die App ist im Einsatz und an einer echten Anlage erprobt.
+
+> **Anmerkung:** Getestet ist die App mit der Zentrale 55005 (MZS II). Mit der
+> 55006 (MZS III) sollte sie auch laufen, das habe ich aber nicht ausprobiert.
 
 ## Schnellstart
 
@@ -52,6 +55,19 @@ Die App ist im Einsatz und an einer echten Anlage erprobt.
 
 \* **Nicht getestet:** Unter Windows und auf dem Raspberry Pi (Linux auf
 ARM) ist die App noch nie gelaufen, da ich diese Hardware aktuell nicht habe.
+
+## Kein Passwort
+
+Die App hat absichtlich kein Passwort, denn sie soll einfach und
+unkompliziert bleiben: Telefon nehmen, Lok wählen, losfahren.
+
+Dafür kann jeder in deinem Netzwerk Züge steuern und Einstellungen ändern.
+Achte deshalb darauf, dass es sicher ist:
+
+- **WLAN schützen:** Nimm ein gutes WLAN-Passwort und gib es nur Leuten,
+  die auch fahren dürfen. Für andere Besucher eignet sich ein Gast-WLAN.
+- **Nicht ins Internet stellen:** Richte im Router keine Portfreigabe für
+  die App ein.
 
 ## Fahrpulte
 
@@ -154,6 +170,10 @@ Copyright (C) 2026 d3kardolino
 GNU General Public License Version 3 (GPL-3.0), Text in [LICENSE](LICENSE).
 Jeder darf die App nutzen, verändern und weitergeben; wer sie weitergibt,
 muss den Quellcode mitliefern und dieselbe Lizenz verwenden.
+
+Die eingebauten Bibliotheken haben eigene freie Lizenzen. Die App zeigt sie
+auf der Startseite unter *Einrichtung · Lizenzen*, im Repo stehen sie in
+[licenses.txt](web/public/licenses.txt).
 
 LGB ist eine eingetragene Marke der Gebr. Märklin & Cie. GmbH. Dieses
 Projekt ist unabhängig und steht in keiner Verbindung zu Märklin;

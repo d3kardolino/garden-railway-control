@@ -34,7 +34,7 @@ browser on the network. Nothing needs to be installed on the phones.
 
 | Throttle | Interlocking panel |
 |---|---|
-| <img src="docs/bilder/fahrpult.png" alt="Throttle" width="400"> | <img src="docs/bilder/stellwerk.png" alt="Interlocking panel" width="400"> |
+| <img src="docs/bilder/fahrpult.png" alt="Throttle" width="300"> | <img src="docs/bilder/stellwerk.png" alt="Interlocking panel" width="300"> |
 
 ## What you need
 
@@ -45,6 +45,9 @@ browser on the network. Nothing needs to be installed on the phones.
   PC or Raspberry Pi, or Windows 10/11. **The app has never been tested on
   Windows or on ARM Linux (Raspberry Pi).**
 - Phones or tablets with a current browser.
+
+> **Note:** The app has been tested with the 55005 central station (MTS II). It
+> should also work with the 55006 (MTS III), but I have not tried that.
 
 ## Quick start
 
@@ -72,10 +75,23 @@ choose *Interface*, pick the serial port and save.
 \* **Never tested:** the app has not yet run on Windows or on a Raspberry Pi
 (ARM Linux).
 
+## No password, by design
+
+The app deliberately has no password, because it is meant to stay simple:
+pick up a phone, choose a loco, drive.
+
+In return, anyone on your network can run trains and change settings. So make
+sure the network is secure:
+
+- **Protect your Wi-Fi** with a strong password and share it only with people
+  who may drive. A guest network suits other visitors.
+- **Keep it off the internet:** do not set up port forwarding for the app on
+  your router.
+
 ## Development
 
 Only needed if you want to work on the code or build the app yourself.
-Building needs Go 1.27 or newer and Node.js 20 or newer.
+Building needs Go 1.27 or newer and Node.js 20.19 or newer.
 
 ```bash
 make build                  # build for this computer
@@ -137,6 +153,10 @@ keep an eye on your trains.
 Copyright (C) 2026 d3kardolino
 
 GNU General Public License version 3 (GPL-3.0), see [LICENSE](LICENSE).
+
+The bundled libraries carry their own open-source licenses. The app shows them
+under *Einrichtung · Lizenzen* (Setup · Licenses); in the repository they are
+in [licenses.txt](web/public/licenses.txt).
 
 LGB is a registered trademark of Gebr. Märklin & Cie. GmbH. This project is
 independent and not affiliated with Märklin; product names and article

@@ -1,7 +1,7 @@
 // Package mzs implements the LGB MZS I/II command station as spoken by the
-// 55060 PC interface. Every telegram here is taken from the reverse
-// engineering documentation that was verified against real hardware
-// (central 55005, interface 55060, universal handhelds 55015).
+// 55060 PC interface. Every telegram here comes from our own recordings of
+// the bus traffic and was checked on real hardware (central 55005, interface
+// 55060, universal handhelds 55015); see docs/mzs2-protokoll.md.
 package mzs
 
 import (
