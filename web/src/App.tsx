@@ -12,6 +12,7 @@ import AppLogo from "./pages/AppLogo";
 import Cab from "./pages/Cab";
 import Interlocking from "./pages/Interlocking";
 import BusDebug from "./pages/BusDebug";
+import Licenses from "./pages/Licenses";
 
 export default function App() {
   // The cab fills the screen exactly and brings its own top bar. The other
@@ -31,6 +32,7 @@ export default function App() {
     "/einrichtung/sicherung": "Sicherung",
     "/einrichtung/logo": "App-Logo",
     "/bus": "LGB-Bus",
+    "/lizenzen": "Lizenzen",
   };
   if (bare) {
     return (
@@ -107,6 +109,7 @@ export default function App() {
             }
           />
           <Route path="/bus" element={<BusDebug />} />
+          <Route path="/lizenzen" element={<Licenses />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

@@ -159,6 +159,7 @@ export default function Start() {
             ["/einrichtung/sicherung", "Sicherung", "Einrichtung aus- und wieder einlesen"],
             ["/einrichtung/logo", "App-Logo", "Eigenes Bild als Symbol der App"],
             ["/bus", "Bus-Debug", "Mitschnitt und Testfahrt"],
+            ["/lizenzen", "Lizenzen", "Diese App und die eingebauten Bibliotheken"],
           ].map(([to, title, hint]) => (
             <Link key={to} to={to} className="card-row active:bg-black/5">
               <span className="min-w-0">

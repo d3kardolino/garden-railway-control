@@ -29,7 +29,7 @@ legen — die müssen ausgeführt werden. Dann:
 ```bash
 brew install go node
 go version      # 1.27 oder neuer
-node --version  # 20 oder neuer
+node --version  # 20.19 oder neuer
 ```
 
 ## 2. Quelltext holen
@@ -76,6 +76,10 @@ Dass alles funktioniert, zeigt:
 ```bash
 make test
 ```
+
+**Pakete geändert?** Dann einmal `make licenses` ausführen und die neue
+`web/public/licenses.txt` mit einchecken. Darin stehen die Lizenztexte aller
+eingebauten Bibliotheken; fehlt eine, schlägt `make test` fehl.
 
 > **macOS Intel fehlt bewusst.** Auf Darwin braucht das Auflisten der
 > seriellen Ports cgo, und beim Übersetzen auf eine andere Architektur
@@ -188,6 +192,7 @@ internal/app                 Verbindungs-Lebenszyklus, Befehle, Bus-Log
 internal/api                 REST + WebSocket
 internal/web                 eingebettetes Frontend
 web/                         React + TypeScript + Vite + Tailwind
+tools/licenses               sammelt die Lizenztexte der Bibliotheken ein
 ```
 
 Zwei Regeln tragen das Ganze:

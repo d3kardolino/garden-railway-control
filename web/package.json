@@ -16,13 +16,13 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.13",
+    "@tailwindcss/vite": "4.1.18",
     "@types/node": "^26.6.6",
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
     "@vitejs/plugin-react": "5.0.2",
-    "tailwindcss": "4.1.13",
+    "tailwindcss": "4.1.18",
     "typescript": "5.9.2",
-    "vite": "7.1.5"
+    "vite": "7.3.8"
   }
 }

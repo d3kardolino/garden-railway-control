@@ -12,14 +12,15 @@ NPM_INSTALL ?= install
 # Ab dieser macOS-Version läuft das Programm, egal auf welchem Mac gebaut.
 export MACOSX_DEPLOYMENT_TARGET := 13.0
 
-.PHONY: help web build run test fmt dist clean
+.PHONY: help web build run test fmt licenses dist clean
 
 help:
-	@echo "make web     Frontend bauen (nötig vor build)"
-	@echo "make build   Server bauen (bettet das Frontend ein)"
-	@echo "make run     Server mit Simulator starten"
-	@echo "make test    Go-Tests"
-	@echo "make dist    Binaries für macOS, Linux und Windows"
+	@echo "make web       Frontend bauen (nötig vor build)"
+	@echo "make build     Server bauen (bettet das Frontend ein)"
+	@echo "make run       Server mit Simulator starten"
+	@echo "make test      Go-Tests"
+	@echo "make licenses  Lizenztexte der Bibliotheken neu einsammeln"
+	@echo "make dist      Binaries für macOS, Linux und Windows"
 
 web:
 	cd web && npm $(NPM_INSTALL) && npm run build
@@ -34,7 +35,12 @@ test:
 	go test ./...
 
 fmt:
-	gofmt -w ./cmd ./internal
+	gofmt -w ./cmd ./internal ./tools
+
+# Nach dem Ändern von Paketen nötig, sonst schlägt "make test" fehl.
+licenses:
+	cd web && npm $(NPM_INSTALL)
+	go run ./tools/licenses
 
 # Nach Linux und Windows laesst sich einfach uebersetzen: Dort kommt die
 # serielle Bibliothek ohne cgo aus, der SQLite-Treiber ohnehin.
